@@ -1,13 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.dailyPuzzlePushEvening = exports.dailyPuzzlePushMorning = exports.syncMyPuzzlePower = exports.adminRecalcStagePuzzlePower = exports.adminRebalanceFakeUsers = exports.adminRecalcPuzzlePower = exports.adminMigrateLegacyCoins = exports.refundPortOnePayment = exports.adminGetPayments = exports.adminSaveUserData = exports.adminGetUserData = exports.verifyPortOnePayment = void 0;
+exports.dailyPuzzlePushHourly = exports.syncMyPuzzlePower = exports.adminRecalcStagePuzzlePower = exports.adminRebalanceFakeUsers = exports.adminRecalcPuzzlePower = exports.adminMigrateLegacyCoins = exports.refundPortOnePayment = exports.adminGetPayments = exports.adminSaveUserData = exports.adminGetUserData = exports.verifyPortOnePayment = void 0;
 const https_1 = require("firebase-functions/v2/https");
 const params_1 = require("firebase-functions/params");
 const app_1 = require("firebase-admin/app");
 const firestore_1 = require("firebase-admin/firestore");
 const scheduler_1 = require("firebase-functions/v2/scheduler");
 const firebase_functions_1 = require("firebase-functions");
-const dailyPush_1 = require("./dailyPush");
 const dailyPushSender_1 = require("./dailyPushSender");
 (0, app_1.initializeApp)();
 const db = (0, firestore_1.getFirestore)();
@@ -260,6 +259,7 @@ const VALID_CHALLENGE_IDS = new Set([
     "word_st_150", "word_st_200", "word_st_250", "word_st_300", "word_hard_1", "word_hard_50",
     "word_hard_100", "word_hard_150", "word_hard_200", "cq_1", "cq_10", "cq_25",
     "cq_50", "cq_100", "cq_200", "cq_300", "cq_400", "cq_500",
+    "cq_600", "cq_700", "cq_800", "cq_900",
     "cq_1000", "ss_1", "ss_10", "ss_30", "ss_50", "ss_100",
     "ss_200", "ss_300", "ss_500",
     "crossum_stage_5", "crossum_stage_10", "crossum_stage_25", "crossum_stage_50", "crossum_stage_100",
@@ -594,14 +594,19 @@ exports.syncMyPuzzlePower = (0, https_1.onCall)(async (request) => {
 });
 // ─────────────────────────────────────────────────────────────
 // 오늘의 퍼즐 웹 푸시 알림 (발송 로직: dailyPushSender.ts, 문구 판단: dailyPush.ts)
-//  - 아침 8시(한국 시간): 오늘 아직 안 푼 사람에게 "오늘의 퍼즐이 열렸어요"
-//  - 밤 9시: 연속 기록이 있는데 오늘 아직 안 푼 사람에게만 "기록이 끊겨요"
+//  - 매시 정각(UTC)에 돌면서, 토큰에 저장된 시간대(tz)로 그 사용자의 로컬 시각을 본다.
+//  - 로컬 아침 8시: 오늘(로컬 날짜) 아직 안 푼 사람에게 "오늘의 퍼즐이 열렸어요"
+//  - 로컬 밤 9시: 연속 기록이 있는데 오늘 아직 안 푼 사람에게만 "기록이 끊겨요"
+//  - 문구는 토큰의 lang(ko/en/ja/de/es/fr/pt/zh)으로 쓴다.
 // ─────────────────────────────────────────────────────────────
-exports.dailyPuzzlePushMorning = (0, scheduler_1.onSchedule)({ schedule: "0 8 * * *", timeZone: "Asia/Seoul", timeoutSeconds: 540, memory: "512MiB" }, async () => {
-    const result = await (0, dailyPushSender_1.sendDailyPush)(db, dailyPush_1.buildMorningMessage, "daily-puzzle-morning");
-    firebase_functions_1.logger.info("dailyPuzzlePushMorning", result);
-});
-exports.dailyPuzzlePushEvening = (0, scheduler_1.onSchedule)({ schedule: "0 21 * * *", timeZone: "Asia/Seoul", timeoutSeconds: 540, memory: "512MiB" }, async () => {
-    const result = await (0, dailyPushSender_1.sendDailyPush)(db, dailyPush_1.buildEveningMessage, "daily-puzzle-evening");
-    firebase_functions_1.logger.info("dailyPuzzlePushEvening", result);
+exports.dailyPuzzlePushHourly = (0, scheduler_1.onSchedule)({ schedule: "0 * * * *", timeZone: "Etc/UTC", timeoutSeconds: 540, memory: "512MiB" }, async () => {
+    const now = new Date();
+    // 시간대 필드가 없는 토큰(예전 토큰, 옛 앱 캐시가 새로 저장한 토큰)을 한국 시간·한국어로 채운다.
+    // 첫 실행은 전체, 그 뒤로는 지난 실행 이후 저장된 토큰만 읽는다.
+    const filled = await (0, dailyPushSender_1.fillMissingPushTokenFields)(db, now);
+    if (filled.updated > 0)
+        firebase_functions_1.logger.info("dailyPuzzlePush fill defaults", filled);
+    const morning = await (0, dailyPushSender_1.sendDailyPushSlot)(db, "morning", now);
+    const evening = await (0, dailyPushSender_1.sendDailyPushSlot)(db, "evening", now);
+    firebase_functions_1.logger.info("dailyPuzzlePushHourly", { morning, evening });
 });
