@@ -100,7 +100,7 @@ globalThis.igSwitchPuzzle = async () => {
   const mo = await snapshot(ig, {interactive: true});
   const r = mo.tree.match(/link \[ref=(e\d+)\]:\n\s+- img "설정"/) || mo.tree.match(/link \[ref=(e\d+)\]:\n\s+- img "더 보기"/);
   await ig.locator(r[1]).click(); await sleep(1000);
-  await ig.getByRole('button', {name: '계정 전환'}).click(); await sleep(1500);
+  const sw = ig.getByRole('button', {name: /계정 전환|프로필 전환/}); await sw.first().click(); await sleep(1800);
   const s = await snapshot(ig, {selector: '[role="dialog"]', interactive: true});
   const b = s.tree.match(/button \[ref=(e\d+)\]:\n\s+- link "puzzlesgarden님의 프로필 사진"/);
   if (b) { await ig.locator(b[1]).click(); await sleep(5000); }
