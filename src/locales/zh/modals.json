@@ -58,7 +58,8 @@
     "rewardKind": {
       "avatar": "頭像",
       "frame": "邊框",
-      "cardBack": "卡片背面"
+      "cardBack": "卡片背面",
+      "crown": "王冠"
     },
     "rewardPreview": "{{kind}}預覽",
     "challenge": {
@@ -294,7 +295,8 @@
     "jigsaw_stars_600": "星座創作者",
     "jigsaw_stars_1000": "行星領主",
     "jigsaw_stars_1500": "比太陽更耀眼",
-    "jigsaw_stars_3000": "星星之王"
+    "jigsaw_stars_3000": "星星之王",
+    "daily_2026-12": "彩虹女王"
   },
   "frameNames": {
     "yellow": "黃色",
@@ -338,6 +340,7 @@
     "zombie": "殭屍",
     "scholar": "文字學者",
     "jigsaw": "拼圖片",
-    "crownquest": "Crown Quest"
+    "crownquest": "Crown Quest",
+    "rainbowqueen": "彩虹女王"
   }
 }

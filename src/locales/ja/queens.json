@@ -129,7 +129,11 @@
     "retryAria": "もう一度",
     "failHead": "残念!",
     "failNote": "間違ったマスに王冠を置いて、ハートを失いました",
-    "retry": "もう一度"
+    "retry": "もう一度",
+    "dailyPuzzlePower": "⚡ パズル力 +{{pp}}",
+    "monthDone": "1か月コンプリート！",
+    "toCalendar": "カレンダーへ",
+    "calendarAria": "デイリーパズルのカレンダー"
   },
   "home": {
     "metaTitle": "クイーンズパズル無料オンライン - クラウンクエスト｜パズルガーデン",
@@ -177,6 +181,7 @@
     "unlockTitle": "解放",
     "confirm": "{{cost}}コインを使いますか?",
     "cancel": "キャンセル",
-    "unlock": "解放"
+    "unlock": "解放",
+    "reward": "ごほうび"
   }
 }

@@ -129,7 +129,11 @@
     "retryAria": "Retry",
     "failHead": "So close!",
     "failNote": "You placed a crown on a wrong cell and lost a heart",
-    "retry": "Retry"
+    "retry": "Retry",
+    "dailyPuzzlePower": "⚡ Puzzle Power +{{pp}}",
+    "monthDone": "MONTH COMPLETE!",
+    "toCalendar": "Calendar",
+    "calendarAria": "Daily puzzle calendar"
   },
   "home": {
     "metaTitle": "Queens Puzzle - Free Online Crown Quest Logic Game | Puzzle Garden",
@@ -177,6 +181,7 @@
     "unlockTitle": "Unlock",
     "confirm": "Spend {{cost}} coins?",
     "cancel": "Cancel",
-    "unlock": "Unlock"
+    "unlock": "Unlock",
+    "reward": "Rewards"
   }
 }

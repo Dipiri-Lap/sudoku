@@ -1279,3 +1279,28 @@
 .qs-btn.ghost { background: #efecfb; color: #6b6480; }
 .qs-btn.gold { background: #ffcb2f; color: #7a4a00; box-shadow: 0 5px 0 #c99a12; }
 .qs-btn.gold:active { transform: translateY(4px); box-shadow: 0 1px 0 #c99a12; }
+
+
+/* ---------- daily: month complete card on the clear screen ---------- */
+.qq-month {
+  margin-top: 22px;
+  width: 100%;
+  padding: 16px 14px 14px;
+  border-radius: 22px;
+  background: #fff;
+  color: #3a3046;
+  box-shadow: 0 8px 0 var(--flat);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  animation: qq-chip-pop 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) 0.5s both;
+}
+.qq-month-head { font-family: 'Lilita One', 'Black Han Sans', sans-serif; font-size: 0.95rem; letter-spacing: 0.08em; color: #7b6cf0; }
+.qq-month-title { font-size: 1.35rem; color: #3d3480; text-align: center; }
+.qq-month-items { display: flex; align-items: center; gap: 18px; margin: 10px 0 6px; }
+.qq-month-crown { width: 64px; height: 64px; border-radius: 14px; background: #7b6cf0; display: grid; place-items: center; }
+.qq-month-crown img { width: 50px; height: 50px; object-fit: contain; }
+.qq-month-sub { font-family: 'Pretendard', system-ui, sans-serif; font-weight: 700; font-size: 0.82rem; color: #6b6480; text-align: center; }
+.qq-win-push { width: 100%; margin-top: 14px; font-family: 'Pretendard', system-ui, sans-serif; color: #3a3046; }

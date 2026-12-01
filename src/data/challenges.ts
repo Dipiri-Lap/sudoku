@@ -31,6 +31,8 @@ export interface ChallengeReward {
     frame?: string;
     /** 보상으로 함께 지급하는 워드스택 카드 뒷면 id (public/assets/word-sort/{id}.webp). 도전과제를 완료하면 따로 저장하지 않아도 바로 쓸 수 있다 */
     cardBack?: string;
+    /** 보상으로 함께 지급하는 크라운 퀘스트 왕관 아이콘 id (public/assets/crown-quest/crown-icon/{id}.png). 카드 뒷면처럼 도전과제 완료 여부로 판정한다 */
+    crown?: string;
 }
 
 export interface Challenge {

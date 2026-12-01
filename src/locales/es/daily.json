@@ -28,7 +28,9 @@
     "exclusiveAvatar": "Avatar exclusivo",
     "plusFrameShort": " + marco",
     "exclusiveCardBack": "Reverso de carta exclusivo",
-    "titleChip": "Título «{{title}}»"
+    "titleChip": "Título «{{title}}»",
+    "plusCrown": " + corona exclusiva",
+    "exclusiveCrown": "Corona exclusiva"
   },
   "today": {
     "done": "¡Puzzle de hoy completado!",

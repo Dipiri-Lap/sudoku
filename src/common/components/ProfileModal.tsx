@@ -5,6 +5,7 @@ const CoinImg = ({ size = 14 }: { size?: number }) => <img src="/coin_Icon.png" 
 import { updateProfileInfo, getUserProfile, unlockAvatar, getTopRankings, getUserRank, updateActiveTitle, updateAvatarFrame, unlockFrame } from '../../services/rankingService';
 import type { UserProfile as UserProfileType } from '../../services/rankingService';
 import { SORTED_AVATAR_FRAMES, IS_LOCAL_ENV, findFrame, frameStyle, frameClass, isFrameFree } from '../data/avatarFrames';
+import { getIconUrl } from '../../features/queens/context/QueensIconContext';
 import { Trophy, Users } from 'lucide-react';
 import { useCoins } from '../../context/CoinContext';
 import { useChallenges } from '../../context/ChallengeContext';
@@ -33,8 +34,8 @@ interface ProfileModalProps {
 // 1-40 local avatar IDs (코인으로 해제 가능)
 const AVATAR_SEEDS = Array.from({ length: 40 }, (_, i) => String(i + 1));
 // 41~ 도전과제 보상 전용 아바타. 획득하기 전에는 목록에 나타나지 않는다.
-const REWARD_AVATAR_SEEDS = ['41', '42', '43', '44'];
-const MAX_AVATAR_ID = 44;
+const REWARD_AVATAR_SEEDS = ['41', '42', '43', '44', '45'];
+const MAX_AVATAR_ID = 45;
 
 export const getAvatarUrl = (seed: string) => {
     if (seed.startsWith('http') || seed.startsWith('/')) return seed;
@@ -58,13 +59,14 @@ const GAME_NAME_KEY = {
     daily: 'games.daily.name',
 } as const satisfies Record<GameKey, string>;
 
-type RewardItem = { kind: 'avatar' | 'frame' | 'cardBack'; id: string };
+type RewardItem = { kind: 'avatar' | 'frame' | 'cardBack' | 'crown'; id: string };
 
 /** 도전과제가 주는 아이템 보상(아바타·테두리·카드 뒷면) 목록 */
 const rewardItems = (c: Challenge): RewardItem[] => [
     ...(c.reward.avatar ? [{ kind: 'avatar' as const, id: c.reward.avatar }] : []),
     ...(c.reward.frame ? [{ kind: 'frame' as const, id: c.reward.frame }] : []),
     ...(c.reward.cardBack ? [{ kind: 'cardBack' as const, id: c.reward.cardBack }] : []),
+    ...(c.reward.crown ? [{ kind: 'crown' as const, id: c.reward.crown }] : []),
 ];
 
 
@@ -168,6 +170,18 @@ const ProfileModal: React.FC<ProfileModalProps> = ({
                     overflow: 'hidden', boxSizing: 'border-box',
                 }}>
                     {withAvatar && <img src={myAvatar} alt="" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/assets/profiles/1.png'; }} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
+                </div>
+            );
+        }
+        if (item.kind === 'crown') {
+            // 왕관 아이콘은 투명 배경이라 어두운 칸 위에 꽉 채우지 않고 얹는다
+            return (
+                <div style={{
+                    width: size, height: size, borderRadius: Math.round(size * 0.22),
+                    background: 'linear-gradient(160deg, #3b3570, #241f4d)', border: '2px solid rgba(255,255,255,0.15)',
+                    display: 'grid', placeItems: 'center', boxSizing: 'border-box',
+                }}>
+                    <img src={getIconUrl(item.id)} alt="" style={{ width: '82%', height: '82%', objectFit: 'contain' }} />
                 </div>
             );
         }

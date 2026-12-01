@@ -129,7 +129,11 @@
     "retryAria": "Reintentar",
     "failHead": "¡Casi!",
     "failNote": "Pusiste una corona en una casilla equivocada y perdiste un corazón",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "dailyPuzzlePower": "⚡ Poder de puzle +{{pp}}",
+    "monthDone": "¡MES COMPLETADO!",
+    "toCalendar": "Al calendario",
+    "calendarAria": "Calendario del puzle diario"
   },
   "home": {
     "metaTitle": "Juego de las reinas online gratis - Crown Quest | Puzzle Garden",
@@ -177,6 +181,7 @@
     "unlockTitle": "Desbloquear",
     "confirm": "¿Gastar {{cost}} monedas?",
     "cancel": "Cancelar",
-    "unlock": "Desbloquear"
+    "unlock": "Desbloquear",
+    "reward": "Recompensas"
   }
 }

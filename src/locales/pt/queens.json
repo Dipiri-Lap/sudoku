@@ -129,7 +129,11 @@
     "retryAria": "Tentar de novo",
     "failHead": "Quase!",
     "failNote": "Você colocou uma coroa em uma célula errada e perdeu um coração",
-    "retry": "Tentar de novo"
+    "retry": "Tentar de novo",
+    "dailyPuzzlePower": "⚡ Poder de quebra-cabeça +{{pp}}",
+    "monthDone": "MÊS COMPLETO!",
+    "toCalendar": "Ir ao calendário",
+    "calendarAria": "Calendário do quebra-cabeça diário"
   },
   "home": {
     "metaTitle": "Jogo de Lógica Queens Online Grátis - Crown Quest | Puzzle Garden",
@@ -177,6 +181,7 @@
     "unlockTitle": "Desbloquear",
     "confirm": "Gastar {{cost}} moedas?",
     "cancel": "Cancelar",
-    "unlock": "Desbloquear"
+    "unlock": "Desbloquear",
+    "reward": "Recompensas"
   }
 }

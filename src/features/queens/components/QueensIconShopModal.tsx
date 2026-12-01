@@ -17,6 +17,7 @@ const QueensIconShopModal: React.FC<Props> = ({ onClose }) => {
     const { coins } = useCoins();
     const { t } = useTranslation('queens');
     const [confirmDesign, setConfirmDesign] = useState<QueensIconDesign | null>(null);
+    const rewardIcons = queenIconDesigns.filter(d => d.rewardOnly && hasUnlocked(d.id));
 
     const handleAction = (design: QueensIconDesign) => {
         if (hasUnlocked(design.id)) {
@@ -49,9 +50,34 @@ const QueensIconShopModal: React.FC<Props> = ({ onClose }) => {
                 </div>
 
                 <div className="qs-body">
+                    {/* 보상 전용 왕관(오늘의 퍼즐 월간 보상 등)은 받은 것만 맨 위에 보여 준다 */}
+                    {rewardIcons.length > 0 && (
+                        <section>
+                            <div className="qs-grade" style={{ '--grade': '#7b6cf0' } as React.CSSProperties}>{t('shop.reward')}</div>
+                            <div className="qs-grid">
+                                {rewardIcons.map(design => {
+                                    const isSelected = selectedIconId === design.id;
+                                    return (
+                                        <button
+                                            key={design.id}
+                                            className={`qs-tile${isSelected ? ' selected' : ''}`}
+                                            onClick={() => selectIcon(design.id)}
+                                            aria-label={isSelected ? t('shop.selectedAria') : t('shop.selectAria')}
+                                        >
+                                            <span className="qs-tile-img">
+                                                <img src={getIconUrl(design.id)} alt="" />
+                                                {isSelected && <span className="qs-check"><Check size={11} strokeWidth={4} /></span>}
+                                            </span>
+                                            <span className="qs-tile-label">{isSelected ? t('shop.equipped') : t('shop.select')}</span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </section>
+                    )}
                     {GRADE_ORDER.map(grade => {
                         const cfg = GRADE_CONFIG[grade];
-                        const items = queenIconDesigns.filter(d => d.grade === grade);
+                        const items = queenIconDesigns.filter(d => d.grade === grade && !d.rewardOnly);
                         return (
                             <section key={grade}>
                                 <div className="qs-grade" style={{ '--grade': cfg.color } as React.CSSProperties}>

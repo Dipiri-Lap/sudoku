@@ -25,12 +25,31 @@ export interface WordSortDailyPuzzle {
     level: WordSortDailyLevel;
 }
 
-export type DailyPuzzle = SudokuDailyPuzzle | WordSortDailyPuzzle;
+/** 크라운 퀘스트 달(12월)의 문제. level 은 queens levels.json 의 한 레벨과 같은 모양이다(id 는 YYYYMMDD). */
+export interface QueensDailyLevel {
+    id: number;
+    size: number;
+    grid: number[][];
+    colors: string[];
+    queensPerColor?: number;
+}
+
+export interface QueensDailyPuzzle {
+    date: string;
+    game: 'queens';
+    /** 스도쿠와 같은 영문 난이도 키 → common.difficulty.<key> 로 번역된다 */
+    difficulty: 'Medium' | 'Hard';
+    level: QueensDailyLevel;
+}
+
+export type DailyPuzzle = SudokuDailyPuzzle | WordSortDailyPuzzle | QueensDailyPuzzle;
 
 /** 그 문제의 게임(game 필드가 없으면 스도쿠). */
 export const dailyGameOfPuzzle = (p: DailyPuzzle): string => p.game ?? 'sudoku';
 
 export const isWordSortDaily = (p: DailyPuzzle | null | undefined): p is WordSortDailyPuzzle => p?.game === 'word-sort';
+
+export const isQueensDaily = (p: DailyPuzzle | null | undefined): p is QueensDailyPuzzle => p?.game === 'queens';
 
 /** 문제가 준비된 달 (캘린더의 이전/다음 달 이동 범위) */
 export const AVAILABLE_MONTHS = Object.keys(DAILY_MONTHS).sort();

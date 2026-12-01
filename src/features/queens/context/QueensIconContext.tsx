@@ -4,6 +4,9 @@ import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../../../firebase';
 import i18n from '../../../i18n';
 import { useCoins } from '../../../context/CoinContext';
+import { useChallenges } from '../../../context/ChallengeContext';
+import { ALL_CHALLENGES } from '../../../data/challenges';
+import { IS_LOCAL_ENV } from '../../../common/data/avatarFrames';
 
 export type IconGrade = 'common' | 'rare' | 'epic' | 'legendary';
 
@@ -17,6 +20,8 @@ export const GRADE_CONFIG: Record<IconGrade, { label: string; color: string; cos
 export interface QueensIconDesign {
     id: string;
     grade: IconGrade;
+    /** 도전과제(오늘의 퍼즐 월간 보상 등) 전용. 코인으로 살 수 없고, 받기 전에는 상점에 보이지 않는다 */
+    rewardOnly?: boolean;
 }
 
 export function getIconUrl(id: string): string {
@@ -29,10 +34,12 @@ export const queenIconDesigns: QueensIconDesign[] = [
     ...Array.from({ length: 12 }, (_, i) => ({ id: String(i + 13), grade: 'rare'       as IconGrade })),
     ...Array.from({ length: 12 }, (_, i) => ({ id: String(i + 25), grade: 'epic'       as IconGrade })),
     ...Array.from({ length: 12 }, (_, i) => ({ id: String(i + 37), grade: 'legendary'  as IconGrade })),
+    // 49~: 보상 전용 — 49 오늘의 퍼즐 2026년 12월(무지개 여왕)
+    { id: '49', grade: 'legendary', rewardOnly: true },
 ];
 
 export const FREE_ICON_IDS = queenIconDesigns
-    .filter(d => d.grade === 'common')
+    .filter(d => d.grade === 'common' && !d.rewardOnly)
     .map(d => d.id);
 
 const LS_UNLOCKED_KEY = 'queens_unlockedIcons';
@@ -57,6 +64,7 @@ export const useQueensIcon = () => {
 
 export const QueensIconProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const { spendCoins } = useCoins();
+    const { isChallengeCompleted } = useChallenges();
 
     const [selectedIconId, setSelectedIconId] = useState<string>(() =>
         localStorage.getItem(LS_SELECTED_KEY) || '1'
@@ -92,7 +100,7 @@ export const QueensIconProvider: React.FC<{ children: ReactNode }> = ({ children
                 localStorage.setItem(LS_UNLOCKED_KEY, JSON.stringify(merged));
 
                 const cloudSelected: string | null = snap.exists() ? (snap.data().selectedQueensIcon ?? null) : null;
-                if (cloudSelected && merged.includes(cloudSelected)) {
+                if (cloudSelected && (merged.includes(cloudSelected) || queenIconDesigns.some(d => d.id === cloudSelected && d.rewardOnly))) {
                     setSelectedIconId(cloudSelected);
                     localStorage.setItem(LS_SELECTED_KEY, cloudSelected);
                 }
@@ -108,10 +116,20 @@ export const QueensIconProvider: React.FC<{ children: ReactNode }> = ({ children
         return unsubscribe;
     }, []);
 
-    const hasUnlocked = useCallback((id: string) => unlockedIcons.includes(id), [unlockedIcons]);
+    // 보상 전용 왕관은 따로 저장하지 않고, 그 보상을 주는 도전과제를 완료했는지로 판단한다 (기기를 바꿔도 따라온다)
+    const isRewardIconEarned = useCallback((id: string) => {
+        const source = Object.values(ALL_CHALLENGES).flat().find(c => c.reward.crown === id);
+        return !!source && isChallengeCompleted(source.id);
+    }, [isChallengeCompleted]);
+
+    const hasUnlocked = useCallback((id: string) => {
+        if (unlockedIcons.includes(id)) return true;
+        const design = queenIconDesigns.find(d => d.id === id);
+        return !!design?.rewardOnly && (IS_LOCAL_ENV || isRewardIconEarned(id));
+    }, [unlockedIcons, isRewardIconEarned]);
 
     const selectIcon = useCallback((id: string) => {
-        if (!unlockedIcons.includes(id)) return;
+        if (!hasUnlocked(id)) return;
         setSelectedIconId(id);
         localStorage.setItem(LS_SELECTED_KEY, id);
         const user = auth.currentUser;
@@ -119,12 +137,13 @@ export const QueensIconProvider: React.FC<{ children: ReactNode }> = ({ children
             setDoc(doc(db, 'users', user.uid), { selectedQueensIcon: id }, { merge: true })
                 .catch(console.error);
         }
-    }, [unlockedIcons]);
+    }, [hasUnlocked]);
 
     const unlockIcon = async (id: string): Promise<boolean> => {
         if (hasUnlocked(id)) return true;
         const design = queenIconDesigns.find(d => d.id === id);
-        if (!design) return false;
+        // 보상 전용 왕관은 코인으로 살 수 없다
+        if (!design || design.rewardOnly) return false;
         const cost = GRADE_CONFIG[design.grade].cost;
 
         if (cost > 0) {

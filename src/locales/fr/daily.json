@@ -28,7 +28,9 @@
     "exclusiveAvatar": "Avatar exclusif",
     "plusFrameShort": " + cadre",
     "exclusiveCardBack": "Dos de carte exclusif",
-    "titleChip": "Titre {{title}}"
+    "titleChip": "Titre {{title}}",
+    "plusCrown": " + couronne exclusive",
+    "exclusiveCrown": "Couronne exclusive"
   },
   "today": {
     "done": "Puzzle du jour terminé !",

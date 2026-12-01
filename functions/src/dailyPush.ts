@@ -32,6 +32,10 @@ export const MONTH_REWARDS: Record<string, Partial<Record<PushLang, string>> & {
     ko: "단어 박사", en: "Word Scholar", ja: "ことば博士",
     de: "Wortgelehrter", es: "Erudito de las palabras", fr: "Érudit des mots", pt: "Mestre das Palavras", zh: "文字學者",
   },
+  "2026-12": {
+    ko: "무지개 여왕", en: "Rainbow Queen", ja: "虹の女王",
+    de: "Regenbogenkönigin", es: "Reina del Arcoíris", fr: "Reine Arc-en-ciel", pt: "Rainha do Arco-Íris", zh: "彩虹女王",
+  },
 };
 
 /**
@@ -42,6 +46,7 @@ export const MONTH_GAMES: Record<string, string> = {
   "2026-09": "sudoku",
   "2026-10": "sudoku",
   "2026-11": "word-sort",
+  "2026-12": "queens",
 };
 /** src/i18n/locale.ts 의 INTL_AVAILABLE_GAMES 와 맞출 것 */
 export const INTL_GAMES = new Set(["sudoku", "queens", "jigsaw", "snapspot"]);

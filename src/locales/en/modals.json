@@ -58,7 +58,8 @@
     "rewardKind": {
       "avatar": "Avatar",
       "frame": "Frame",
-      "cardBack": "Card back"
+      "cardBack": "Card back",
+      "crown": "Crown"
     },
     "rewardPreview": "{{kind}} preview",
     "challenge": {
@@ -325,7 +326,8 @@
     "jigsaw_stars_600": "Constellation Crafter",
     "jigsaw_stars_1000": "Lord of Planets",
     "jigsaw_stars_1500": "Brighter Than the Sun",
-    "jigsaw_stars_3000": "King of Stars"
+    "jigsaw_stars_3000": "King of Stars",
+    "daily_2026-12": "Rainbow Queen"
   },
   "challengeConditions": {
     "stageN": "Clear Stage {{n}}",
@@ -377,6 +379,7 @@
     "zombie": "Zombie",
     "scholar": "Word Scholar",
     "jigsaw": "Puzzle Piece",
-    "crownquest": "Crown Quest"
+    "crownquest": "Crown Quest",
+    "rainbowqueen": "Rainbow Queen"
   }
 }

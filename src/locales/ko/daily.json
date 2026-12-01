@@ -28,7 +28,9 @@
     "exclusiveAvatar": "전용 아바타",
     "plusFrameShort": " + 테두리",
     "exclusiveCardBack": "전용 카드 뒷면",
-    "titleChip": "{{title}} 칭호"
+    "titleChip": "{{title}} 칭호",
+    "plusCrown": " + 전용 왕관",
+    "exclusiveCrown": "전용 왕관"
   },
   "today": {
     "done": "오늘 퍼즐 완료!",

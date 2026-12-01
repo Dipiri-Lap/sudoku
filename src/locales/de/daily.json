@@ -28,7 +28,9 @@
     "exclusiveAvatar": "Exklusiver Avatar",
     "plusFrameShort": " + Rahmen",
     "exclusiveCardBack": "Exklusive Kartenrückseite",
-    "titleChip": "Titel: {{title}}"
+    "titleChip": "Titel: {{title}}",
+    "plusCrown": " + exklusive Krone",
+    "exclusiveCrown": "Exklusive Krone"
   },
   "today": {
     "done": "Heutiges Rätsel geschafft!",

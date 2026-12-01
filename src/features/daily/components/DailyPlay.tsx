@@ -4,7 +4,8 @@ import SudokuGame from '../../sudoku/components/SudokuGame';
 import WordSortGame from '../../word-sort/components/WordSortGame';
 import { WordSortProvider } from '../../word-sort/context/WordSortContext';
 import { useDailyPuzzle } from '../../../context/DailyPuzzleContext';
-import { getDailyPuzzle, isWordSortDaily, todayKey, type DailyPuzzle } from '../data/loader';
+import QueensGame from '../../queens/components/QueensGame';
+import { getDailyPuzzle, isWordSortDaily, isQueensDaily, todayKey, type DailyPuzzle } from '../data/loader';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { isDailyGameAvailable, isKo } from '../../../i18n/locale';
@@ -36,9 +37,23 @@ const DailyPlay: React.FC = () => {
 
     if (!puzzle) return null;
 
+    // 스도쿠 쪽과 같은 규칙 (개발 중에는 앞으로 올 날짜도 허용)
+    const allowed = (import.meta.env.DEV && date >= todayKey()) || date === todayKey() || clearedDates.has(date) || unlockedDates.has(date);
+
+    if (isQueensDaily(puzzle)) {
+        if (!allowed) {
+            navigate('/daily', { replace: true });
+            return null;
+        }
+        return (
+            <>
+                {!isKo && <Helmet><title>{t('seo.title')}</title></Helmet>}
+                <QueensGame key={date} daily={{ date, level: puzzle.level }} />
+            </>
+        );
+    }
+
     if (isWordSortDaily(puzzle)) {
-        // 스도쿠 쪽과 같은 규칙 (개발 중에는 앞으로 올 날짜도 허용)
-        const allowed = (import.meta.env.DEV && date >= todayKey()) || date === todayKey() || clearedDates.has(date) || unlockedDates.has(date);
         if (!allowed) {
             navigate('/daily', { replace: true });
             return null;

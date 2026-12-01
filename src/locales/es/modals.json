@@ -58,7 +58,8 @@
     "rewardKind": {
       "avatar": "Avatar",
       "frame": "Marco",
-      "cardBack": "Reverso de carta"
+      "cardBack": "Reverso de carta",
+      "crown": "Corona"
     },
     "rewardPreview": "Vista previa: {{kind}}",
     "challenge": {
@@ -326,7 +327,8 @@
     "jigsaw_stars_600": "Creador de constelaciones",
     "jigsaw_stars_1000": "Señor de los planetas",
     "jigsaw_stars_1500": "Más brillante que el sol",
-    "jigsaw_stars_3000": "Rey de las estrellas"
+    "jigsaw_stars_3000": "Rey de las estrellas",
+    "daily_2026-12": "Reina del Arcoíris"
   },
   "challengeConditions": {
     "stageN": "Supera la fase {{n}}",
@@ -378,6 +380,7 @@
     "zombie": "Zombi",
     "scholar": "Erudito de las palabras",
     "jigsaw": "Pieza de puzle",
-    "crownquest": "Crown Quest"
+    "crownquest": "Crown Quest",
+    "rainbowqueen": "Reina del Arcoíris"
   }
 }

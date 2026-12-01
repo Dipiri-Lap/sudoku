@@ -28,7 +28,9 @@
     "exclusiveAvatar": "Avatar exclusivo",
     "plusFrameShort": " + moldura",
     "exclusiveCardBack": "Verso de carta exclusivo",
-    "titleChip": "Título {{title}}"
+    "titleChip": "Título {{title}}",
+    "plusCrown": " + coroa exclusiva",
+    "exclusiveCrown": "Coroa exclusiva"
   },
   "today": {
     "done": "Quebra-cabeça de hoje concluído!",

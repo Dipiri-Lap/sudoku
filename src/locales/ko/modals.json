@@ -58,7 +58,8 @@
     "rewardKind": {
       "avatar": "아바타",
       "frame": "테두리",
-      "cardBack": "카드 뒷면"
+      "cardBack": "카드 뒷면",
+      "crown": "왕관"
     },
     "rewardPreview": "{{kind}} 미리보기",
     "challenge": {

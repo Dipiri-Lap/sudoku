@@ -28,7 +28,9 @@
     "exclusiveAvatar": "專屬頭像",
     "plusFrameShort": " + 邊框",
     "exclusiveCardBack": "專屬卡背",
-    "titleChip": "「{{title}}」稱號"
+    "titleChip": "「{{title}}」稱號",
+    "plusCrown": " + 專屬王冠",
+    "exclusiveCrown": "專屬王冠"
   },
   "today": {
     "done": "今日謎題完成！",

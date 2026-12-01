@@ -129,7 +129,11 @@
     "retryAria": "重玩",
     "failHead": "好可惜！",
     "failNote": "把皇冠放在錯誤的格子，失去了愛心",
-    "retry": "重玩"
+    "retry": "重玩",
+    "dailyPuzzlePower": "⚡ 解謎力 +{{pp}}",
+    "monthDone": "整月完成！",
+    "toCalendar": "回到月曆",
+    "calendarAria": "每日謎題月曆"
   },
   "home": {
     "metaTitle": "皇后邏輯謎題線上玩 - Crown Quest | 益智花園",
@@ -177,6 +181,7 @@
     "unlockTitle": "解鎖",
     "confirm": "要花費 {{cost}} 金幣嗎？",
     "cancel": "取消",
-    "unlock": "解鎖"
+    "unlock": "解鎖",
+    "reward": "獎勵"
   }
 }

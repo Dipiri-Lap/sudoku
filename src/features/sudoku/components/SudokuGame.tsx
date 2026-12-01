@@ -287,7 +287,8 @@ const SudokuGame: React.FC = () => {
         let cancelled = false;
         getDailyPuzzle(date).then(puzzle => {
             if (cancelled) return;
-            if (!puzzle || puzzle.game === 'word-sort') {
+            // 스도쿠가 아닌 달(워드스택·크라운 퀘스트)의 문제는 여기서 열지 않는다
+            if (!puzzle || (puzzle.game !== undefined && puzzle.game !== 'sudoku')) {
                 navigate('/daily', { replace: true });
                 return;
             }

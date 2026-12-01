@@ -129,7 +129,11 @@
     "retryAria": "다시 하기",
     "failHead": "아쉬워요!",
     "failNote": "틀린 칸에 왕관을 놓아서 하트를 잃었어요",
-    "retry": "다시 하기"
+    "retry": "다시 하기",
+    "dailyPuzzlePower": "⚡ 퍼즐력 +{{pp}}",
+    "monthDone": "한 달 완성!",
+    "toCalendar": "달력으로",
+    "calendarAria": "오늘의 퍼즐 달력"
   },
   "home": {
     "metaTitle": "퀸즈 퍼즐 - 크라운 퀘스트 무료 게임 | 퍼즐 가든",
@@ -177,6 +181,7 @@
     "unlockTitle": "잠금 해제",
     "confirm": "{{cost}}코인을 쓸까요?",
     "cancel": "취소",
-    "unlock": "해제하기"
+    "unlock": "해제하기",
+    "reward": "보상"
   }
 }

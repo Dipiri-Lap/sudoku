@@ -56,7 +56,8 @@
     "rewardKind": {
       "avatar": "Avatar",
       "frame": "Moldura",
-      "cardBack": "Verso de carta"
+      "cardBack": "Verso de carta",
+      "crown": "Coroa"
     },
     "rewardPreview": "Prévia: {{kind}}",
     "challenge": {
@@ -284,7 +285,8 @@
     "jigsaw_stars_600": "Criador de Constelações",
     "jigsaw_stars_1000": "Senhor dos Planetas",
     "jigsaw_stars_1500": "Mais Brilhante que o Sol",
-    "jigsaw_stars_3000": "Rei das Estrelas"
+    "jigsaw_stars_3000": "Rei das Estrelas",
+    "daily_2026-12": "Rainha do Arco-Íris"
   },
   "challengeConditions": {
     "stageN": "Conclua a fase {{n}}",
@@ -336,6 +338,7 @@
     "zombie": "Zumbi",
     "scholar": "Mestre das palavras",
     "jigsaw": "Peça de quebra-cabeça",
-    "crownquest": "Crown Quest"
+    "crownquest": "Crown Quest",
+    "rainbowqueen": "Rainha do Arco-Íris"
   }
 }

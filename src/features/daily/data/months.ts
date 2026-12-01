@@ -19,6 +19,7 @@ export const DAILY_MONTHS: Record<string, DailyMonthEntry> = {
     '2026-09': { game: 'sudoku', load: () => import('../../../data/daily/2026-09.json') },
     '2026-10': { game: 'sudoku', load: () => import('../../../data/daily/2026-10.json') },
     '2026-11': { game: 'word-sort', load: () => import('../../../data/daily/2026-11.json') },
+    '2026-12': { game: 'queens', load: () => import('../../../data/daily/2026-12.json') },
 };
 
 /** 그 달의 데일리 게임. 문제 파일이 아직 없는 달이면 null. */

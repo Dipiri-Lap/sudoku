@@ -58,7 +58,8 @@
     "rewardKind": {
       "avatar": "アバター",
       "frame": "フレーム",
-      "cardBack": "カードの裏面"
+      "cardBack": "カードの裏面",
+      "crown": "クラウン"
     },
     "rewardPreview": "{{kind}}のプレビュー",
     "challenge": {
@@ -324,7 +325,8 @@
     "jigsaw_stars_600": "星座職人",
     "jigsaw_stars_1000": "惑星の主",
     "jigsaw_stars_1500": "太陽よりも明るく",
-    "jigsaw_stars_3000": "星々の王"
+    "jigsaw_stars_3000": "星々の王",
+    "daily_2026-12": "虹の女王"
   },
   "challengeConditions": {
     "stageN": "ステージ{{n}}をクリア",
@@ -376,6 +378,7 @@
     "zombie": "ゾンビ",
     "scholar": "ことば博士",
     "jigsaw": "パズルピース",
-    "crownquest": "クラウンクエスト"
+    "crownquest": "クラウンクエスト",
+    "rainbowqueen": "虹の女王"
   }
 }

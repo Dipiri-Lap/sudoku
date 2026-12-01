@@ -165,6 +165,8 @@ export const AVATAR_FRAMES: AvatarFrame[] = [
     { id: 'jigsaw', name: '퍼즐 조각', color: '#f59e0b', image: '/images/frames/jigsaw.webp', rewardOnly: true },
     // 크라운 퀘스트 500스테이지 클리어 보상 (다른 그림 테두리와 같은 링 위치에 맞춰 .frame-image 배율을 같이 쓴다)
     { id: 'crownquest', name: '크라운 퀘스트', color: '#f59e0b', image: '/images/frames/crownquest.webp', rewardOnly: true },
+    // 오늘의 퍼즐 2026년 12월(크라운 퀘스트) 한 달 완료 보상 — 위쪽 가운데 왕관 장식을 피해 fit-reward-frame --cols 0.3,0.7 로 맞췄다
+    { id: 'rainbowqueen', name: '무지개 여왕', color: '#a855f7', image: '/images/frames/rainbowqueen.webp', rewardOnly: true },
 ];
 
 /** 테두리 탭에 보여 줄 순서 — 무료 → 비싼 순. 같은 가격은 위 목록 순서를 따른다 */

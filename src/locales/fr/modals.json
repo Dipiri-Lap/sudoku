@@ -56,7 +56,8 @@
     "rewardKind": {
       "avatar": "Avatar",
       "frame": "Cadre",
-      "cardBack": "Dos de carte"
+      "cardBack": "Dos de carte",
+      "crown": "Couronne"
     },
     "rewardPreview": "Aperçu : {{kind}}",
     "challenge": {
@@ -240,7 +241,8 @@
     "zombie": "Zombie",
     "scholar": "Érudit des mots",
     "jigsaw": "Pièce de puzzle",
-    "crownquest": "Crown Quest"
+    "crownquest": "Crown Quest",
+    "rainbowqueen": "Reine Arc-en-ciel"
   },
   "challengeTitles": {
     "stage_001": "Novice du sudoku",
@@ -329,6 +331,7 @@
     "jigsaw_stars_600": "Bâtisseur de constellations",
     "jigsaw_stars_1000": "Seigneur des planètes",
     "jigsaw_stars_1500": "Plus brillant que le soleil",
-    "jigsaw_stars_3000": "Roi des étoiles"
+    "jigsaw_stars_3000": "Roi des étoiles",
+    "daily_2026-12": "Reine Arc-en-ciel"
   }
 }

@@ -13,6 +13,11 @@ import DoubleIntroOverlay from './DoubleIntroOverlay';
 import QueensIconShopModal from './QueensIconShopModal';
 import { useQueensIcon, getIconUrl } from '../context/QueensIconContext';
 import '../styles/QueensGame.css';
+import { useDailyPuzzle, DAILY_REWARD_COIN, DAILY_REWARD_PUZZLE_POWER } from '../../../context/DailyPuzzleContext';
+import type { QueensDailyLevel } from '../../daily/data/loader';
+import DailyPushPrompt from '../../daily/components/DailyPushPrompt';
+import { challengeTitle } from '../../../common/utils/localizedData';
+import { frameClass, frameStyle } from '../../../common/data/avatarFrames';
 
 type LevelData = {
   id: number;
@@ -239,9 +244,14 @@ function getCellTutClass(r: number, c: number, colorIdx: number, step: TutStep |
   }
 }
 
-const QueensGame: React.FC = () => {
+interface QueensGameProps {
+  /** 오늘의 퍼즐 모드. 레벨 진행도·일반 클리어 보상은 건드리지 않고 그날 클리어(clearDaily)만 기록한다 */
+  daily?: { date: string; level: QueensDailyLevel };
+}
+
+const QueensGame: React.FC<QueensGameProps> = ({ daily }) => {
   // 게임 진입을 한 번만 기록한다(레벨마다 세면 게임별 비교가 망가진다).
-  useEffect(() => { logEvent('game_play', { game: 'queens' }); }, []);
+  useEffect(() => { logEvent('game_play', { game: 'queens', ...(daily ? { mode: 'daily' } : {}) }); }, []);
 
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -250,6 +260,8 @@ const QueensGame: React.FC = () => {
   const { selectedIcon } = useQueensIcon();
   const { t } = useTranslation('queens');
   const { t: tc } = useTranslation('common');
+  const { t: td } = useTranslation('daily');
+  const { clearDaily, monthReward, clearMonthReward } = useDailyPuzzle();
   const hasAwardedCoins = useRef(false);
   const [showIconShop, setShowIconShop] = useState(false);
   const [sfxEnabled, setSfxEnabled] = useState(() => localStorage.getItem('queens_sfx') !== 'false');
@@ -269,9 +281,13 @@ const QueensGame: React.FC = () => {
     const idx = LEVELS.findIndex(l => l.id === nextId);
     return idx >= 0 ? idx : LEVELS.length - 1;
   });
-  const level = LEVELS[levelIdx];
+  const dailyLevel = useMemo<LevelData | null>(() => daily ? { ...daily.level, name: daily.date } : null, [daily]);
+  const level = dailyLevel ?? LEVELS[levelIdx];
   const { size, colors } = level;
-  const isTutorial = level.id === 0;
+  const isTutorial = !daily && level.id === 0;
+  // 오늘의 퍼즐: "12/1" 처럼 월/일 (언어와 관계없이 숫자만 쓴다)
+  const dailyNo = daily ? `${Number(daily.date.slice(5, 7))}/${Number(daily.date.slice(8))}` : '';
+  const exitPath = daily ? '/daily' : '/queens';
   const n = colors.length;
   const k = level.queensPerColor ?? 1;
 
@@ -381,7 +397,7 @@ const QueensGame: React.FC = () => {
       const t = setTimeout(() => {
         setWon(true);
         playSound('clear');
-        if (!isTutorial) {
+        if (!isTutorial && !daily) {
           saveQueensProgress(level.id).catch(console.error);
         }
         // 폭죽 연출
@@ -405,13 +421,19 @@ const QueensGame: React.FC = () => {
     if (!won) { clearLoggedRef.current = false; return; }
     if (clearLoggedRef.current) return;
     clearLoggedRef.current = true;
-    logEvent('stage_clear', { game: 'queens', level: level.id });
+    logEvent('stage_clear', { game: 'queens', level: level.id, ...(daily ? { mode: 'daily' } : {}) });
   }, [won, level.id]);
 
   // Coin & puzzle power reward on win
   useEffect(() => {
     if (won && !isTutorial && !hasAwardedCoins.current) {
       hasAwardedCoins.current = true;
+      // 오늘의 퍼즐은 보상 체계가 따로다(코인 100 + 퍼즐력 10, 한 달 완성 시 월간 보상). 다시 풀어도 한 번만 지급된다.
+      if (daily) {
+        clearMonthReward();
+        clearDaily(daily.date);
+        return;
+      }
       addCoins(10);
       if (auth.currentUser) {
         import('../../../services/rankingService')
@@ -419,7 +441,7 @@ const QueensGame: React.FC = () => {
           .catch(console.error);
       }
     }
-  }, [won, isTutorial, addCoins]);
+  }, [won, isTutorial, addCoins, daily, clearDaily, clearMonthReward]);
 
   // Game over detection
   useEffect(() => {
@@ -762,12 +784,12 @@ const QueensGame: React.FC = () => {
       {isWrongFlash && <div className="queens-error-flash" />}
       <header className="qq-top">
         <div className="qq-top-left">
-          <button className="qq-ghost-btn" onClick={() => navigate('/queens')} aria-label={t('game.exit')}>
+          <button className="qq-ghost-btn" onClick={() => navigate(exitPath)} aria-label={t('game.exit')}>
             <ChevronLeft size={32} strokeWidth={3.2} />
           </button>
           <div className="qq-level">
-            <span className="qq-level-label">{isTutorial ? 'TUTORIAL' : k === 2 ? 'DOUBLE' : 'LEVEL'}</span>
-            <span key={level.id} className="qq-level-no">{isTutorial ? '?' : level.id}</span>
+            <span className="qq-level-label">{daily ? (k === 2 ? 'DAILY · DOUBLE' : 'DAILY') : isTutorial ? 'TUTORIAL' : k === 2 ? 'DOUBLE' : 'LEVEL'}</span>
+            <span key={level.id} className="qq-level-no">{daily ? dailyNo : isTutorial ? '?' : level.id}</span>
           </div>
         </div>
         <div className="qq-top-right">
@@ -1020,27 +1042,70 @@ const QueensGame: React.FC = () => {
         <div className="qq-win">
           <div className="qq-win-rays" aria-hidden />
           <div className="qq-win-inner">
-            <span className="qq-win-stage">{isTutorial ? 'TUTORIAL' : k === 2 ? `DOUBLE ${level.id}` : `LEVEL ${level.id}`}</span>
+            <span className="qq-win-stage">{daily ? `DAILY ${dailyNo}` : isTutorial ? 'TUTORIAL' : k === 2 ? `DOUBLE ${level.id}` : `LEVEL ${level.id}`}</span>
             <span className="qq-win-head">{t('result.cleared')}</span>
             <div className="qq-win-crown">
               <img src={getIconUrl(selectedIcon.id)} alt="" />
             </div>
-            {!isTutorial && (
+            {daily && (
+              <div className="qq-win-rewards">
+                <span className="qq-chip"><img src="/coin_Icon.png" alt="" />+{DAILY_REWARD_COIN}</span>
+                <span className="qq-chip" style={{ animationDelay: '0.12s' }}>{t('result.dailyPuzzlePower', { pp: DAILY_REWARD_PUZZLE_POWER })}</span>
+              </div>
+            )}
+            {/* 이 클리어로 한 달을 채웠다면 월간 보상(칭호·아바타·테두리·왕관)을 크게 보여 준다 */}
+            {daily && monthReward && (
+              <div className="qq-month">
+                <span className="qq-month-head">{t('result.monthDone')}</span>
+                <span className="qq-month-title">{td('reward.titleChip', { title: challengeTitle(monthReward) })}</span>
+                <div className="qq-month-items">
+                  {monthReward.reward.avatar && (
+                    <div
+                      className={frameClass(monthReward.reward.frame)}
+                      style={{
+                        width: 64, height: 64, borderRadius: 14, overflow: 'hidden', boxSizing: 'border-box',
+                        ...(monthReward.reward.frame ? frameStyle(monthReward.reward.frame, 3, '#cbd5e1', undefined, 14) : {}),
+                      }}
+                    >
+                      <img src={`/assets/profiles/${monthReward.reward.avatar}.png`} alt={td('reward.exclusiveAvatar')} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    </div>
+                  )}
+                  {monthReward.reward.crown && (
+                    <div className="qq-month-crown">
+                      <img src={getIconUrl(monthReward.reward.crown)} alt={td('reward.exclusiveCrown')} />
+                    </div>
+                  )}
+                </div>
+                <span className="qq-month-sub">
+                  🪙 {monthReward.reward.coin}{monthReward.reward.avatar ? td('reward.plusAvatar') : ''}{monthReward.reward.frame ? td('reward.plusFrame') : ''}{monthReward.reward.crown ? td('reward.plusCrown') : ''}
+                </span>
+              </div>
+            )}
+            {!isTutorial && !daily && (
               <div className="qq-win-rewards">
                 <span className="qq-chip"><img src="/coin_Icon.png" alt="" />+10</span>
                 <span className="qq-chip" style={{ animationDelay: '0.12s' }}>{t('result.puzzlePower')}</span>
               </div>
             )}
-            {levelIdx < LEVELS.length - 1 && (
+            {daily && <div className="qq-win-push"><DailyPushPrompt /></div>}
+            {daily ? (
+              <button className="qq-play-btn" onClick={() => navigate('/daily')}>
+                <Play size={26} strokeWidth={0} fill="currentColor" />
+                {t('result.toCalendar')}
+              </button>
+            ) : levelIdx < LEVELS.length - 1 && (
               <button className="qq-play-btn" onClick={handleNextLevel}>
                 <Play size={26} strokeWidth={0} fill="currentColor" />
                 {t('result.nextLevel')}
               </button>
             )}
             <div className="qq-win-actions">
-              <button className="qq-round" onClick={() => navigate('/queens')} aria-label={t('result.homeAria')}>
-                <Home size={24} strokeWidth={2.8} />
-              </button>
+              {/* 데일리는 위의 "달력으로" 버튼이 같은 곳으로 가므로 홈 버튼을 두지 않는다 */}
+              {!daily && (
+                <button className="qq-round" onClick={() => navigate(exitPath)} aria-label={t('result.homeAria')}>
+                  <Home size={24} strokeWidth={2.8} />
+                </button>
+              )}
               <button className="qq-round" onClick={handleReset} aria-label={t('result.retryAria')}>
                 <RotateCcw size={24} strokeWidth={2.8} />
               </button>
@@ -1052,7 +1117,7 @@ const QueensGame: React.FC = () => {
       {gameOver && (
         <div className="qq-win fail">
           <div className="qq-win-inner">
-            <span className="qq-win-stage">{k === 2 ? `DOUBLE ${level.id}` : `LEVEL ${level.id}`}</span>
+            <span className="qq-win-stage">{daily ? `DAILY ${dailyNo}` : k === 2 ? `DOUBLE ${level.id}` : `LEVEL ${level.id}`}</span>
             <span className="qq-win-head">{t('result.failHead')}</span>
             <div className="qq-win-heart">♥</div>
             <p className="qq-win-note">{t('result.failNote')}</p>
@@ -1061,7 +1126,7 @@ const QueensGame: React.FC = () => {
               {t('result.retry')}
             </button>
             <div className="qq-win-actions">
-              <button className="qq-round" onClick={() => navigate('/queens')} aria-label={t('result.homeAria')}>
+              <button className="qq-round" onClick={() => navigate(exitPath)} aria-label={daily ? t('result.calendarAria') : t('result.homeAria')}>
                 <Home size={24} strokeWidth={2.8} />
               </button>
             </div>

@@ -28,7 +28,9 @@
     "exclusiveAvatar": "限定アバター",
     "plusFrameShort": " + フレーム",
     "exclusiveCardBack": "限定カード裏面",
-    "titleChip": "称号「{{title}}」"
+    "titleChip": "称号「{{title}}」",
+    "plusCrown": " + 限定クラウン",
+    "exclusiveCrown": "限定クラウン"
   },
   "today": {
     "done": "今日のパズル完了！",

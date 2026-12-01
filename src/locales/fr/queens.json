@@ -129,7 +129,11 @@
     "retryAria": "Réessayer",
     "failHead": "Presque !",
     "failNote": "Vous avez placé une couronne sur une mauvaise case et perdu un cœur",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "dailyPuzzlePower": "⚡ Puissance +{{pp}}",
+    "monthDone": "MOIS TERMINÉ !",
+    "toCalendar": "Calendrier",
+    "calendarAria": "Calendrier du puzzle du jour"
   },
   "home": {
     "metaTitle": "Casse-tête Queens gratuit - Crown Quest | Puzzle Garden",
@@ -177,6 +181,7 @@
     "unlockTitle": "Débloquer",
     "confirm": "Dépenser {{cost}} pièces ?",
     "cancel": "Annuler",
-    "unlock": "Débloquer"
+    "unlock": "Débloquer",
+    "reward": "Récompenses"
   }
 }

@@ -56,7 +56,8 @@
     "rewardKind": {
       "avatar": "Avatar",
       "frame": "Rahmen",
-      "cardBack": "Kartenrückseite"
+      "cardBack": "Kartenrückseite",
+      "crown": "Krone"
     },
     "rewardPreview": "Vorschau: {{kind}}",
     "challenge": {
@@ -291,7 +292,8 @@
     "jigsaw_stars_600": "Sternbild-Schöpfer",
     "jigsaw_stars_1000": "Herr der Planeten",
     "jigsaw_stars_1500": "Heller als die Sonne",
-    "jigsaw_stars_3000": "Sternenkönig"
+    "jigsaw_stars_3000": "Sternenkönig",
+    "daily_2026-12": "Regenbogenkönigin"
   },
   "frameNames": {
     "yellow": "Gelb",
@@ -335,6 +337,7 @@
     "zombie": "Zombie",
     "scholar": "Wortgelehrter",
     "jigsaw": "Puzzleteil",
-    "crownquest": "Crown Quest"
+    "crownquest": "Crown Quest",
+    "rainbowqueen": "Regenbogenkönigin"
   }
 }

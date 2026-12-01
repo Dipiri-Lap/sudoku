@@ -13,6 +13,7 @@ import { useCoins } from '../../../context/CoinContext';
 import { frameStyle, frameClass } from '../../../common/data/avatarFrames';
 import { useChallenges } from '../../../context/ChallengeContext';
 import { DAILY_CHALLENGES } from '../../../data/challenges';
+import { getIconUrl } from '../../queens/context/QueensIconContext';
 
 const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 const SITE = 'https://puzzles.tmhub.co.kr';
@@ -215,7 +216,7 @@ const DailyPuzzleCalendar: React.FC = () => {
                         </div>
                         <div style={{ fontSize: '0.98rem', fontWeight: 800, color: '#1e293b', margin: '1px 0' }}>{challengeTitle(monthChallenge)}</div>
                         <div style={{ fontSize: '0.75rem', color: '#475569', fontWeight: 600 }}>
-                            🪙 {monthChallenge.reward.coin}{monthChallenge.reward.avatar ? t('reward.plusAvatar') : ''}{monthChallenge.reward.frame ? t('reward.plusFrame') : ''}{monthChallenge.reward.cardBack ? t('reward.plusCardBack') : ''}{t('reward.plusTitle')}
+                            🪙 {monthChallenge.reward.coin}{monthChallenge.reward.avatar ? t('reward.plusAvatar') : ''}{monthChallenge.reward.frame ? t('reward.plusFrame') : ''}{monthChallenge.reward.cardBack ? t('reward.plusCardBack') : ''}{monthChallenge.reward.crown ? t('reward.plusCrown') : ''}{t('reward.plusTitle')}
                         </div>
                     </div>
                     <ChevronRight size={18} color={monthRewardDone ? '#047857' : '#b45309'} style={{ marginLeft: 'auto', flexShrink: 0 }} />
@@ -444,6 +445,19 @@ const DailyPuzzleCalendar: React.FC = () => {
                                         style={{ width: 94, height: 132, objectFit: 'contain', display: 'block', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}
                                     />
                                     <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#475569' }}>{t('reward.exclusiveCardBack')}</div>
+                                </div>
+                            )}
+                            {monthChallenge.reward.crown && (
+                                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+                                    {/* 크라운 퀘스트 판 위에 놓이는 왕관 아이콘 — 게임 화면처럼 보라 칸 위에 얹어 보여 준다 */}
+                                    <div style={{ width: 132, height: 132, borderRadius: 26, background: '#7b6cf0', boxShadow: '0 6px 0 rgba(0,0,0,0.16)', display: 'grid', placeItems: 'center' }}>
+                                        <img
+                                            src={getIconUrl(monthChallenge.reward.crown)}
+                                            alt={t('reward.exclusiveCrown')}
+                                            style={{ width: 100, height: 100, objectFit: 'contain', display: 'block', filter: 'drop-shadow(0 4px 0 rgba(0,0,0,0.18))' }}
+                                        />
+                                    </div>
+                                    <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#475569' }}>{t('reward.exclusiveCrown')}</div>
                                 </div>
                             )}
                         </div>

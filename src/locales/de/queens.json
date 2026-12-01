@@ -129,7 +129,11 @@
     "retryAria": "Nochmal versuchen",
     "failHead": "Knapp daneben!",
     "failNote": "Du hast eine Krone aufs falsche Feld gesetzt und ein Herz verloren",
-    "retry": "Nochmal"
+    "retry": "Nochmal",
+    "dailyPuzzlePower": "⚡ Rätselkraft +{{pp}}",
+    "monthDone": "MONAT GESCHAFFT!",
+    "toCalendar": "Zum Kalender",
+    "calendarAria": "Kalender des Tagesrätsels"
   },
   "home": {
     "metaTitle": "Queens Rätsel kostenlos online - Crown Quest | Puzzle Garden",
@@ -177,6 +181,7 @@
     "unlockTitle": "Freischalten",
     "confirm": "{{cost}} Münzen ausgeben?",
     "cancel": "Abbrechen",
-    "unlock": "Freischalten"
+    "unlock": "Freischalten",
+    "reward": "Belohnungen"
   }
 }

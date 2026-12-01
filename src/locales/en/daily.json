@@ -28,7 +28,9 @@
     "exclusiveAvatar": "Exclusive avatar",
     "plusFrameShort": " + frame",
     "exclusiveCardBack": "Exclusive card back",
-    "titleChip": "{{title}} title"
+    "titleChip": "{{title}} title",
+    "plusCrown": " + exclusive crown",
+    "exclusiveCrown": "Exclusive crown"
   },
   "today": {
     "done": "Today's puzzle done!",
