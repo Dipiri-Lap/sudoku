@@ -589,6 +589,16 @@ const BASE_STAGES: JigsawStage[] = [
     { id: 631, title: '할머니 댁 세배', subtitle: '새해 복 많이 받으세요', image: '/images/jigsaw/new-year-bow.webp', rows: 6, cols: 6, tint: '#e07080' },
     { id: 632, title: '구슬 마을', subtitle: '데굴데굴 구슬 길', image: '/images/jigsaw/marble-village.webp', rows: 5, cols: 6, tint: '#58a8e0' },
     { id: 633, title: '기린 전망대 카페', subtitle: '목 길게 쭉 서빙', image: '/images/jigsaw/giraffe-lookout-cafe.webp', rows: 6, cols: 6, tint: '#f0a848' },
+    { id: 634, title: '허스키 썰매 경주', subtitle: '눈밭을 가르며 출발', image: '/images/jigsaw/husky-sled-race.webp', rows: 6, cols: 6, tint: '#5898d8' },
+    { id: 635, title: '성냥갑 마을', subtitle: '서랍 문을 쏙 열면', image: '/images/jigsaw/matchbox-village.webp', rows: 6, cols: 7, tint: '#e06848' },
+    { id: 636, title: '펭귄 핫코코아 가판대', subtitle: '마시멜로 듬뿍 얹어요', image: '/images/jigsaw/penguin-hot-cocoa-stand.webp', rows: 5, cols: 6, tint: '#48a8b8' },
+    { id: 637, title: '군밤 노점', subtitle: '호호 불어 먹는 군밤', image: '/images/jigsaw/chestnut-roasting-stall.webp', rows: 6, cols: 6, tint: '#c87838' },
+    { id: 638, title: '무스 스키 순찰대', subtitle: '슬로프는 우리가 지켜요', image: '/images/jigsaw/moose-ski-patrol.webp', rows: 6, cols: 6, tint: '#d85050' },
+    { id: 639, title: '눈사람 만들기 대회', subtitle: '누구 눈사람이 제일일까', image: '/images/jigsaw/snowman-contest.webp', rows: 7, cols: 7, tint: '#78b8e8' },
+    { id: 641, title: '한지 공방', subtitle: '한 장 한 장 정성껏', image: '/images/jigsaw/hanji-paper-workshop.webp', rows: 5, cols: 6, tint: '#b89868' },
+    { id: 642, title: '부엉이 제본소', subtitle: '나무 속 책 공방', image: '/images/jigsaw/owl-bookbindery.webp', rows: 5, cols: 6, tint: '#8a6840' },
+    { id: 643, title: '비버 제재소', subtitle: '물레방아가 돌면 쓱싹', image: '/images/jigsaw/beaver-lumber-mill.webp', rows: 6, cols: 6, tint: '#70a848' },
+    { id: 644, title: '단추 마을', subtitle: '구멍 창문 집', image: '/images/jigsaw/button-village.webp', rows: 6, cols: 6, tint: '#e8a038' },
 ];
 
 /** DEV only: `/jigsaw?fake=1000` pads the list with copies of the real stages to test large stage counts. */
