@@ -599,6 +599,21 @@ const BASE_STAGES: JigsawStage[] = [
     { id: 642, title: '부엉이 제본소', subtitle: '나무 속 책 공방', image: '/images/jigsaw/owl-bookbindery.webp', rows: 5, cols: 6, tint: '#8a6840' },
     { id: 643, title: '비버 제재소', subtitle: '물레방아가 돌면 쓱싹', image: '/images/jigsaw/beaver-lumber-mill.webp', rows: 6, cols: 6, tint: '#70a848' },
     { id: 644, title: '단추 마을', subtitle: '구멍 창문 집', image: '/images/jigsaw/button-village.webp', rows: 6, cols: 6, tint: '#e8a038' },
+    { id: 645, title: '야크 털실 시장', subtitle: '산꼭대기 뜨개 장터', image: '/images/jigsaw/yak-wool-market.webp', rows: 6, cols: 7, tint: '#d86848' },
+    { id: 646, title: '연등 행렬', subtitle: '밤길을 밝히는 연꽃 등', image: '/images/jigsaw/lotus-lantern-parade.webp', rows: 5, cols: 6, tint: '#e07898' },
+    { id: 647, title: '수저 마을', subtitle: '숟가락 지붕 아래', image: '/images/jigsaw/spoon-chopsticks-village.webp', rows: 6, cols: 7, tint: '#a8a070' },
+    { id: 648, title: '앵무새 라디오 방송국', subtitle: '온에어! 따라 해 보세요', image: '/images/jigsaw/parrot-radio-station.webp', rows: 6, cols: 6, tint: '#48a858' },
+    { id: 649, title: '비누 마을', subtitle: '보글보글 거품 동네', image: '/images/jigsaw/soap-village.webp', rows: 6, cols: 7, tint: '#88c8d8' },
+    { id: 651, title: '스컹크 향수 가게', subtitle: '이번엔 꽃향기예요', image: '/images/jigsaw/skunk-perfume-shop.webp', rows: 5, cols: 6, tint: '#b878c8' },
+    { id: 652, title: '탈춤 마당', subtitle: '얼쑤! 덩실덩실', image: '/images/jigsaw/talchum-mask-dance.webp', rows: 6, cols: 6, tint: '#d85848' },
+    { id: 653, title: '복어 풍선 가게', subtitle: '빵빵하게 부풀려요', image: '/images/jigsaw/pufferfish-balloon-shop.webp', rows: 6, cols: 6, tint: '#38b0b8' },
+    { id: 654, title: '장난감 병원', subtitle: '곰인형 팔을 꿰매요', image: '/images/jigsaw/toy-hospital.webp', rows: 6, cols: 6, tint: '#58b898' },
+    { id: 655, title: '햄스터 발전소', subtitle: '열심히 달리면 불이 반짝', image: '/images/jigsaw/hamster-power-plant.webp', rows: 6, cols: 7, tint: '#f0a038' },
+    { id: 656, title: '돌하르방 마을', subtitle: '돌담 따라 귤 향기', image: '/images/jigsaw/dolhareubang-village.webp', rows: 5, cols: 6, tint: '#5a6878' },
+    { id: 657, title: '천산갑 빵집', subtitle: '등도 크루아상 같아요', image: '/images/jigsaw/pangolin-bakery.webp', rows: 6, cols: 6, tint: '#d09040' },
+    { id: 658, title: '각설탕 마을', subtitle: '찻잔 연못에 레몬 배', image: '/images/jigsaw/sugar-cube-village.webp', rows: 6, cols: 6, tint: '#e898b8' },
+    { id: 659, title: '다람쥐 볼주머니 택배', subtitle: '볼 가득 담아 배달해요', image: '/images/jigsaw/chipmunk-cheek-delivery.webp', rows: 6, cols: 7, tint: '#c87840' },
+    { id: 661, title: '물로켓 발사 대회', subtitle: '셋, 둘, 하나, 발사!', image: '/images/jigsaw/water-rocket-contest.webp', rows: 5, cols: 6, tint: '#4898d8' },
 ];
 
 /** DEV only: `/jigsaw?fake=1000` pads the list with copies of the real stages to test large stage counts. */

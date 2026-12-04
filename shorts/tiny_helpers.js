@@ -55,3 +55,27 @@ globalThis.ttPrepare = async (p) => {
   s = await snapshot(tt, {interactive: true}); await tt.locator(s.tree.match(/textbox "2026-[\d-]+" \[ref=(e\d+)\]/)[1]).click(); await sleep(800);
   return {ok: true, step: 'date-picker-open'};
 };
+
+// TikTok Studio picker changed (12/4): date/time are comboboxes. ttPrepare2 sets date+time fully.
+globalThis.ttPrepare2 = async (p) => {
+  if (await ttWho() !== 'puzzlegarden_kr') return {ok: false, step: 'account'};
+  await tt.goto('https://www.tiktok.com/tiktokstudio/upload'); await sleep(5000); await tt.bringToFront();
+  await tt.locator('input[type=file]').first().setInputFiles(path.join(ART, p.file));
+  for (let i = 0; i < 40; i++) { await sleep(2000); if (/업로드됨/.test(await tt.evaluate(() => document.body.innerText))) break; }
+  let s = await snapshot(tt, {interactive: true}); const ok = s.tree.match(/button "확인" \[ref=(e\d+)\]/); if (ok) await tt.locator(ok[1]).click().catch(() => {});
+  const ed = tt.locator('[contenteditable="true"]').first(); await ed.click(); await tt.keyboard.press('Control+A'); await tt.keyboard.press('Delete'); await tt.keyboard.insertText(ttCap(p)); await sleep(500);
+  s = await snapshot(tt, {interactive: true}); await tt.locator(s.tree.match(/radio "예약" \[ref=(e\d+)\]/)[1]).click(); await sleep(1500);
+  const hh = String(p.hour ?? 19).padStart(2, '0');
+  s = await snapshot(tt, {interactive: true}); await tt.locator(s.tree.match(/combobox "Select time" \[ref=(e\d+)\]/)[1]).click(); await sleep(700);
+  s = await snapshot(tt, {interactive: true});
+  await tt.locator(s.tree.match(new RegExp('option "Hours ' + hh + '" \\[ref=(e\\d+)\\]'))[1]).click(); await sleep(400);
+  await tt.locator(s.tree.match(/option "Minutes 00" \[ref=(e\d+)\]/)[1]).click(); await sleep(400); await tt.keyboard.press('Escape'); await sleep(400);
+  s = await snapshot(tt, {interactive: true}); await tt.locator(s.tree.match(/combobox "Select date" \[ref=(e\d+)\]/)[1]).click(); await sleep(700);
+  const [Y, M, D] = p.date.split('-').map(Number);
+  s = await snapshot(tt, {interactive: true}); const dm = s.tree.match(new RegExp('button "' + Y + '년 ' + M + '월 ' + D + '일 [^"]*" \\[ref=(e\\d+)\\]'));
+  if (!dm) return {ok: false, step: 'day'}; await tt.locator(dm[1]).click(); await sleep(600);
+  s = await snapshot(tt, {interactive: true});
+  const shown = (s.tree.match(/combobox "Select (?:date|time)" \[ref=e\d+\][^\n]*\n\s+- img\n\s+- text: "[^"]+"/g) || []).map(x => x.match(/text: "([^"]+)"/)[1]);
+  if (shown[0] !== Y + '년 ' + M + '월 ' + D + '일' || shown[1] !== hh + ':00') return {ok: false, step: 'verify', shown};
+  return {ok: true, shown};
+};

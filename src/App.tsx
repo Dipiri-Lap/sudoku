@@ -36,6 +36,7 @@ const jewelKingdom = (
 );
 import GardenMap from './features/garden/components/GardenMap';
 import JigsawGame from './features/jigsaw/components/JigsawGame';
+import SeekGame from './features/seek/components/SeekGame';
 import DailyPuzzleCalendar from './features/daily/components/DailyPuzzleCalendar';
 import DailyPlay from './features/daily/components/DailyPlay';
 import GuideIndex from './features/guide/components/GuideIndex';
@@ -67,6 +68,7 @@ const AppContent: React.FC = () => {
   // 아래 게이트에서 영영 멈춘다. 진행도를 저장하게 되면 이 목록에서 빼야 한다.
   const standaloneJewel = useMatch('/jewel-kingdom');
   const standaloneNonogram = useMatch('/nonogram');
+  const standaloneSeek = useMatch('/seek');
   const standaloneGuide = useMatch('/guide/*');
   const { pathname } = useLocation();
   const { t } = useTranslation();
@@ -92,6 +94,8 @@ const AppContent: React.FC = () => {
   }
   if (standaloneJewel) return jewelKingdom;
   if (standaloneNonogram) return <NonogramGame />;
+  // 숨은그림찾기(프로토타입)는 서버 데이터를 쓰지 않아 로그인 초기화를 기다리지 않는다.
+  if (standaloneSeek) return <SeekGame />;
 
   if (!isInitialized) {
     return (
@@ -198,6 +202,7 @@ const AppContent: React.FC = () => {
             <Route path="/garden" element={<GardenMap />} />
           )}
           <Route path="/jigsaw" element={<JigsawGame />} />
+          <Route path="/seek" element={<SeekGame />} />
           {window.location.hostname === 'localhost' && (
             <Route path="/arrow-level-editor" element={<ArrowLevelEditor />} />
           )}

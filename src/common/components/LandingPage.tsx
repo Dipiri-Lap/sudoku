@@ -756,6 +756,23 @@ const LandingPage: React.FC = () => {
 
                 {/* localhost 전용 개발 카드 — 한국어 전용 */}
                 {isKo && window.location.hostname === 'localhost' && (
+                    <a href="/seek" className="game-card animate-fade-in" style={{ '--delay': '0.38s', textDecoration: 'none', color: 'inherit' } as any}>
+                        <div className="game-card-icon" style={{ fontSize: '2.5rem', display: 'flex', alignItems: 'center', justifySelf: 'center' }}>
+                            🔍
+                        </div>
+                        <div className="game-card-content">
+                            <h3>Tiny Seek</h3>
+                            <p>북적이는 그림 속에서 숨은 물건을 찾는 숨은그림찾기 (샘플)</p>
+                            <div className="game-card-footer">
+                                <span className="play-now">
+                                    <Play size={16} fill="currentColor" /> 플레이하기
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                )}
+
+                {isKo && window.location.hostname === 'localhost' && (
                     <a href="/tile-match" className="game-card animate-fade-in" style={{ '--delay': '0.4s', textDecoration: 'none', color: 'inherit' } as any}>
                         <div className="game-card-icon" style={{ fontSize: '2.5rem', display: 'flex', alignItems: 'center', justifySelf: 'center' }}>
                             🧩
