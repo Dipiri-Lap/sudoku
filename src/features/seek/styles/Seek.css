@@ -393,3 +393,67 @@
     100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.9; }
 }
 @keyframes sk-pop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+/* ---------- stage select ---------- */
+.sk-pick {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    margin: 0 auto;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 0 12px 24px;
+    box-sizing: border-box;
+}
+.sk-pick .sk-top { position: sticky; top: 0; z-index: 2; background: var(--bg); }
+.sk-pick-title { flex: 1; font-family: 'Lilita One', 'Black Han Sans', sans-serif; font-size: 1.9rem; text-shadow: 0 4px 0 var(--flat); }
+.sk-pick-count { font-size: 1.1rem; opacity: 0.85; padding-right: 6px; }
+.sk-pick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+    padding-top: 6px;
+}
+.sk-pick-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 8px 10px;
+    border-radius: 16px;
+    background: var(--bg);
+    color: #fff;
+    text-align: left;
+    box-shadow: 0 6px 0 color-mix(in srgb, var(--bg) 62%, #1d1a2e);
+}
+.sk-pick-card:active { transform: translateY(4px); box-shadow: 0 2px 0 color-mix(in srgb, var(--bg) 62%, #1d1a2e); }
+.sk-pick-card.is-next { outline: 4px solid #fff; outline-offset: -2px; }
+.sk-pick-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.15);
+}
+.sk-pick-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+.sk-pick-num {
+    position: absolute;
+    left: 6px;
+    bottom: 2px;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+.sk-pick-name { font-size: 1.05rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sk-pick-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Pretendard', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    opacity: 0.95;
+}
+.sk-pick-stars { display: inline-flex; gap: 1px; }

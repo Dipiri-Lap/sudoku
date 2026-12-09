@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ChevronLeft, Lightbulb, RotateCcw, Home, ZoomOut } from 'lucide-react';
+import { ChevronLeft, Lightbulb, RotateCcw, LayoutGrid, ZoomOut } from 'lucide-react';
 import {
     SEEK_STAGES,
     HINT_PENALTY_SEC,
@@ -117,6 +117,8 @@ export default function SeekGame() {
         const i = want ? SEEK_STAGES.findIndex(s => s.id === want) : -1;
         return i >= 0 ? i : loadProgress();
     });
+    /** stage-select screen; skipped when a stage is given in the URL */
+    const [picking, setPicking] = useState(() => !editMode && !new URLSearchParams(window.location.search).get('stage'));
     const stage = SEEK_STAGES[stageIdx];
     const stageH = stage.height ?? stage.size;
     const ar = stageH / stage.size;
@@ -140,7 +142,7 @@ export default function SeekGame() {
     const par = useMemo(() => parTime(stage), [stage]);
     /* play time: counts only while the round is running and the page is visible */
     const [elapsedMs, setElapsedMs] = useState(0);
-    const playing = !won && !failed && !editMode;
+    const playing = !won && !failed && !editMode && !picking;
     useEffect(() => {
         if (!playing) return;
         let last = performance.now();
@@ -193,7 +195,7 @@ export default function SeekGame() {
         const ro = new ResizeObserver(measure);
         ro.observe(el);
         return () => ro.disconnect();
-    }, []);
+    }, [picking]); // the scene elements only exist once a stage is open
 
     /* the viewport takes the image's aspect ratio, fitted inside the free space (whole image visible) */
     const wrapRef = useRef<HTMLDivElement>(null);
@@ -206,7 +208,7 @@ export default function SeekGame() {
         const ro = new ResizeObserver(measure);
         ro.observe(el);
         return () => ro.disconnect();
-    }, []);
+    }, [picking]); // the scene elements only exist once a stage is open
     const fit = wrap.w && wrap.h ? (wrap.h / wrap.w > ar ? { w: wrap.w, h: wrap.w * ar } : { w: wrap.h / ar, h: wrap.h }) : null;
 
     const pointers = useRef(new Map<number, Pt>());
@@ -386,7 +388,7 @@ export default function SeekGame() {
         const stop = (ev: WheelEvent) => ev.preventDefault();
         el.addEventListener('wheel', stop, { passive: false });
         return () => el.removeEventListener('wheel', stop);
-    }, []);
+    }, [picking]); // the scene elements only exist once a stage is open
 
     /* ---------- hint ---------- */
     const showHint = () => {
@@ -457,6 +459,17 @@ export default function SeekGame() {
         resetView();
     };
 
+    const openStage = (idx: number) => {
+        restart(idx);
+        setPicking(false);
+        window.history.replaceState(null, '', `?stage=${SEEK_STAGES[idx].id}`);
+    };
+    const goPicker = () => {
+        setBestStars(loadStars());
+        setPicking(true);
+        window.history.replaceState(null, '', window.location.pathname);
+    };
+
     const ringFor = (b: SeekBox, cls: string, key: string | number) => {
         const w = b[2] - b[0];
         const h = b[3] - b[1];
@@ -483,6 +496,56 @@ export default function SeekGame() {
         [editTargets],
     );
 
+    if (picking) {
+        const cleared = loadProgress();
+        return (
+            <div className="sk-root" style={{ '--bg': '#f0a93b' } as React.CSSProperties}>
+                <Helmet>
+                    <title>Tiny Seek</title>
+                </Helmet>
+                <div className="sk-pattern" />
+                <div className="sk-pick">
+                    <div className="sk-top">
+                        <button className="sk-ghost-btn" onClick={() => navigate('/')} aria-label="홈">
+                            <ChevronLeft size={30} strokeWidth={3.2} />
+                        </button>
+                        <span className="sk-pick-title">Tiny Seek</span>
+                        <span className="sk-pick-count">{SEEK_STAGES.length}판</span>
+                    </div>
+                    <div className="sk-pick-grid">
+                        {SEEK_STAGES.map((st, i) => {
+                            const stars = bestStars[st.id] ?? 0;
+                            return (
+                                <button
+                                    key={st.id}
+                                    className={`sk-pick-card${i === cleared ? ' is-next' : ''}`}
+                                    style={{ '--bg': st.bg } as React.CSSProperties}
+                                    onClick={() => openStage(i)}
+                                >
+                                    <span className="sk-pick-thumb">
+                                        <img src={st.image} alt="" loading="lazy" draggable={false} />
+                                        <span className="sk-pick-num">{i + 1}</span>
+                                    </span>
+                                    <span className="sk-pick-name">{st.title}</span>
+                                    <span className="sk-pick-meta">
+                                        <span className="sk-pick-stars">
+                                            {[1, 2, 3].map(k => (
+                                                <svg key={k} className={`sk-star${k <= stars ? ' is-on' : ''}`} viewBox="0 0 24 24" width="18" height="18">
+                                                    <path d="M12 2.2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.2l-6 3.3 1.3-6.7-5-4.6 6.8-.8z" />
+                                                </svg>
+                                            ))}
+                                        </span>
+                                        <span>{st.targets.length}개</span>
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className="sk-root" style={{ '--bg': stage.bg } as React.CSSProperties}>
             <Helmet>
@@ -492,7 +555,7 @@ export default function SeekGame() {
             <div className="sk-screen">
                 {/* HUD */}
                 <div className="sk-top">
-                    <button className="sk-ghost-btn" onClick={() => navigate('/')} aria-label="홈">
+                    <button className="sk-ghost-btn" onClick={goPicker} aria-label="스테이지 선택">
                         <ChevronLeft size={30} strokeWidth={3.2} />
                     </button>
                     <span key={misses} className={`sk-hearts${misses ? ' is-hit' : ''}`}>
@@ -647,8 +710,8 @@ export default function SeekGame() {
                             {foundCount}/{total}개 찾음 · 실수 {MAX_MISSES}번이면 다시 도전해야 해요
                         </div>
                         <div className="sk-win-btns">
-                            <button className="sk-flat-btn" onClick={() => navigate('/')}>
-                                <Home size={24} strokeWidth={3} />
+                            <button className="sk-flat-btn" onClick={goPicker} aria-label="스테이지 선택">
+                                <LayoutGrid size={24} strokeWidth={3} />
                             </button>
                             <button className="sk-flat-btn is-wide" onClick={() => restart()}>
                                 <RotateCcw size={22} strokeWidth={3} /> 다시
@@ -675,8 +738,8 @@ export default function SeekGame() {
                             {(bestStars[stage.id] ?? 0) > (result?.stars ?? 0) && ` · 최고 ★${bestStars[stage.id]}`}
                         </div>
                         <div className="sk-win-btns">
-                            <button className="sk-flat-btn" onClick={() => navigate('/')}>
-                                <Home size={24} strokeWidth={3} />
+                            <button className="sk-flat-btn" onClick={goPicker} aria-label="스테이지 선택">
+                                <LayoutGrid size={24} strokeWidth={3} />
                             </button>
                             {stageIdx + 1 < SEEK_STAGES.length ? (
                                 <button className="sk-flat-btn is-wide" onClick={() => restart(stageIdx + 1)}>
