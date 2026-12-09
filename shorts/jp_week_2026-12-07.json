@@ -1,0 +1,45 @@
+[
+ {
+  "date": "2026-12-07",
+  "hour": 12,
+  "kind": "spot",
+  "stage": 164,
+  "file": "pgjp_164_autumn.mp4",
+  "ja": "紅葉の木の下で瞑想するふたり",
+  "kw": "紅葉",
+  "style": {
+   "bg": [
+    "#5a3a1a",
+    "#2a1a08"
+   ],
+   "accent": "#ffc46b",
+   "head": [
+    "30秒で{n}つ見つけたら",
+    "観察力の天才!"
+   ],
+   "hint": "spot",
+   "music": 1,
+   "badge": "難易度 ★★☆",
+   "tip": "葉っぱの色を比べてね",
+   "brand": "パズルガーデン",
+   "L": {
+    "timeUp": "時間切れ!",
+    "reveal": "正解発表",
+    "ask1": "いくつ見つけた?",
+    "ask2": "コメントで教えてね!",
+    "hint": "ヒント!ひとつはここ、残りは?",
+    "event": "「5つ」とコメントしてね!",
+    "url": "パズルガーデン 間違い探し"
+   }
+  }
+ },
+ {
+  "date": "2026-12-07",
+  "hour": 19,
+  "kind": "tiny",
+  "img": "chestnut-roasting-stall.webp",
+  "ja": "焼き栗の屋台",
+  "file": "tpjp_1207_chestnut.mp4",
+  "seed": 139
+ }
+]

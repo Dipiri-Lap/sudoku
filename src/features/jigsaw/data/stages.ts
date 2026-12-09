@@ -614,6 +614,16 @@ const BASE_STAGES: JigsawStage[] = [
     { id: 658, title: '각설탕 마을', subtitle: '찻잔 연못에 레몬 배', image: '/images/jigsaw/sugar-cube-village.webp', rows: 6, cols: 6, tint: '#e898b8' },
     { id: 659, title: '다람쥐 볼주머니 택배', subtitle: '볼 가득 담아 배달해요', image: '/images/jigsaw/chipmunk-cheek-delivery.webp', rows: 6, cols: 7, tint: '#c87840' },
     { id: 661, title: '물로켓 발사 대회', subtitle: '셋, 둘, 하나, 발사!', image: '/images/jigsaw/water-rocket-contest.webp', rows: 5, cols: 6, tint: '#4898d8' },
+    { id: 662, title: '일각고래 아이스크림 가게', subtitle: '뿔 위에 콘을 쏙', image: '/images/jigsaw/narwhal-ice-cream-parlor.webp', rows: 5, cols: 6, tint: '#78b8e0' },
+    { id: 663, title: '널뛰기', subtitle: '담장 너머가 보여요', image: '/images/jigsaw/neolttwi-seesaw-jump.webp', rows: 6, cols: 6, tint: '#e06878' },
+    { id: 664, title: '마트료시카 마을', subtitle: '열면 또 나오는 집', image: '/images/jigsaw/matryoshka-village.webp', rows: 6, cols: 6, tint: '#d84848' },
+    { id: 665, title: '쿼카 포토존', subtitle: '웃는 얼굴로 찰칵', image: '/images/jigsaw/quokka-photo-zone.webp', rows: 7, cols: 7, tint: '#c89858' },
+    { id: 666, title: '우파루파 풀 파티', subtitle: '튜브 타고 둥실둥실', image: '/images/jigsaw/axolotl-pool-party.webp', rows: 5, cols: 6, tint: '#f098b0' },
+    { id: 667, title: '투칸 과일 가게', subtitle: '부리 가득 열대 과일', image: '/images/jigsaw/toucan-fruit-stand.webp', rows: 6, cols: 6, tint: '#f08830' },
+    { id: 668, title: '염전', subtitle: '바닷바람에 반짝반짝', image: '/images/jigsaw/salt-farm.webp', rows: 6, cols: 7, tint: '#68a8d0' },
+    { id: 669, title: '벨루가 물방울 고리 쇼', subtitle: '동그랗게 후~', image: '/images/jigsaw/beluga-bubble-ring-show.webp', rows: 6, cols: 7, tint: '#4888c8' },
+    { id: 671, title: '메주 쑤는 날', subtitle: '처마 밑에 주렁주렁', image: '/images/jigsaw/meju-making-day.webp', rows: 5, cols: 6, tint: '#b08850' },
+    { id: 672, title: '코르크 마을', subtitle: '동글동글 마개 집', image: '/images/jigsaw/cork-village.webp', rows: 5, cols: 6, tint: '#c09060' },
 ];
 
 /** DEV only: `/jigsaw?fake=1000` pads the list with copies of the real stages to test large stage counts. */
