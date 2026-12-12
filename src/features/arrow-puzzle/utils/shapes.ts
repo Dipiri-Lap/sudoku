@@ -483,6 +483,18 @@ export const SHAPES: MaskShape[] = [
   // 안쪽을 채운 실루엣이다. toycar_window(파란 창), toycar_lights(노란 전조등), toycar_gray(회색 바퀴·범퍼)를 부분 마스크로
   // 저장했고 빨간 차체가 기본 영역이다. 기존의 이모지 '자동차'와 구분하려고 이름을 따로 붙였다.
   shapeFromGrid('toycar', 24),
+  // 핫초코와 마시멜로(일러스트) — gpt-image 로 원본 규격(흰 배경·굵은 윤곽·평면 4색)에 맞춰 그린 PNG(generated-images/arrow-shapes/cocoa.png).
+  // scripts/image-to-arrow-mask.ts 로 자동 변환했다: 윤곽선은 이웃 색에 흡수, 윤곽선과 같은 색의 코코아 면만 영역으로 남김, 손잡이 안쪽은 빈 칸.
+  // cocoa_1(흰 마시멜로), cocoa_2(분홍 마시멜로), cocoa_3(코코아)가 부분 마스크이고 빨간 머그가 기본 영역이다.
+  shapeFromGrid('cocoa', 24),
+  // 크리스마스 양말(일러스트) — gpt-image 로 원본 규격에 맞춰 그린 PNG(generated-images/arrow-shapes/stocking.png), image-to-arrow-mask.ts 로 자동 변환.
+  // 흰 털이 배경과 같은 순백이라 --hole-min 1 로 구멍 판정을 껐다(켜 두면 털이 통째로 빈 칸이 된다).
+  // stocking_1(흰 털), stocking_2(초록 뒤꿈치·발끝), stocking_3(노란 별)이 부분 마스크이고 빨간 양말이 기본 영역이다.
+  shapeFromGrid('stocking', 24),
+  // 크리스마스 트리(일러스트) — gpt-image 로 원본 규격에 맞춰 그린 PNG(generated-images/arrow-shapes/xmastree.png), image-to-arrow-mask.ts 로 자동 변환.
+  // 층 사이 윤곽선은 초록에 흡수돼 한 덩어리 트리가 된다. xmastree_1(빨간 장식볼 5개), xmastree_2(노란 별), xmastree_3(갈색 기둥)이
+  // 부분 마스크이고 초록 트리가 기본 영역이다. 판에서 차지하는 칸이 적어 36칸 이상으로 만든다.
+  shapeFromGrid('xmastree', 24),
 ];
 
 /**

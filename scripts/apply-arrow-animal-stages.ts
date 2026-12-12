@@ -569,6 +569,42 @@ const SLOTS: { level: number; shape: string; sides?: number[]; counts?: number[]
       restPalette: ['#f8fafc', '#e7c07a', '#d6a55a', '#ffffff'],
     },
   },
+  // 핫초코와 마시멜로 — scripts/image-to-arrow-mask.ts 가 출력한 설정 그대로(팔레트도 원본 평균색에서 자동). 빨간 머그(기본), 흰·분홍 마시멜로, 코코아.
+  {
+    level: 910, shape: '핫초코', sides: [34, 36, 38], counts: [80, 95, 110, 125, 140, 160, 180], minCells: 3,
+    multi: {
+      parts: [
+        { key: 'cocoa_1', palette: ['#fdf6e4', '#dad3c4', '#fdf7e8'] }, // 흰 마시멜로
+        { key: 'cocoa_2', palette: ['#fba9c5', '#d891a9', '#fcb6ce'] }, // 분홍 마시멜로
+        { key: 'cocoa_3', palette: ['#4e1901', '#431501', '#6b3e2a'] }, // 코코아
+      ],
+      restPalette: ['#fb0108', '#d80107', '#fb2a30'], // 빨간 머그
+    },
+  },
+  // 크리스마스 양말 — image-to-arrow-mask.ts 출력 설정. 빨간 양말(기본), 흰 털, 초록 뒤꿈치·발끝, 노란 별.
+  {
+    level: 920, shape: '크리스마스 양말', sides: [34, 36, 38], counts: [80, 95, 110, 125, 140, 160, 180], minCells: 3,
+    multi: {
+      parts: [
+        { key: 'stocking_1', palette: ['#fdfdfd', '#dad9d9', '#eeeeee'] }, // 흰 털
+        { key: 'stocking_2', palette: ['#089a20', '#06851c', '#2faa44'] }, // 초록 뒤꿈치·발끝
+        { key: 'stocking_3', palette: ['#fef105', '#dad004', '#fef42d'] }, // 노란 별
+      ],
+      restPalette: ['#f30401', '#d10301', '#f52c29'], // 빨간 양말
+    },
+  },
+  // 크리스마스 트리 — image-to-arrow-mask.ts 출력 설정. 초록 트리(기본), 빨간 장식볼, 노란 별, 갈색 기둥.
+  {
+    level: 930, shape: '크리스마스 트리', sides: [36, 38, 40], counts: [80, 95, 110, 125, 140, 160, 180], minCells: 3,
+    multi: {
+      parts: [
+        { key: 'xmastree_1', palette: ['#fb0100', '#d70100', '#fb2a29'] }, // 빨간 장식볼
+        { key: 'xmastree_2', palette: ['#fddb07', '#d9bc06', '#fde12f'] }, // 노란 별
+        { key: 'xmastree_3', palette: ['#9d400d', '#87370b', '#ad5f33'] }, // 갈색 기둥
+      ],
+      restPalette: ['#10b911', '#0d9f0e', '#36c437'], // 초록 트리
+    },
+  },
   // UFO — 이미지 색에 맞춰 파란 돔, 주황 창, 하늘색 빛줄기, 회색 접시(기본)를 영역으로 나눈다. 주위에 떠 있는 별과 구슬은 제외했다.
   {
     level: 440, shape: 'UFO', sides: [30, 32], counts: [56, 66, 76, 88],
