@@ -6,8 +6,8 @@ import { ARROW_MAX_STAGE } from './limits';
  * 전체(수 MB)를 정적 import 하면 애로우웨이뿐 아니라 사이트 모든 페이지의 메인 번들에 실린다.
  * 묶음은 scripts/split-arrow-stages.mjs 가 stages.full.json 에서 만든다.
  *
- * 공개 전 묶음(901~1000)은 dev 에서만 로더를 둔다 — 배포 빌드에선 DEV 가 false 로 치환되어 파일 자체가 빠진다.
- * 공개 범위(ARROW_MAX_STAGE)를 늘리면 해당 묶음의 DEV 조건도 풀어야 한다.
+ * 공개 범위(ARROW_MAX_STAGE)보다 뒤에 있는 묶음은 DEV 조건을 걸어 배포 빌드에서 빠지게 한다(DEV 가 false 로 치환되어 파일 자체가 빠진다).
+ * 지금은 930까지 공개라 901~1000 묶음도 배포에 실린다 — 931~1000 데이터는 들어 있지만 loadStage 가 범위 밖이라 열지 않는다.
  */
 type ChunkLoader = () => Promise<{ default: unknown }>;
 const CHUNK_LOADERS: (ChunkLoader | null)[] = [
@@ -20,7 +20,7 @@ const CHUNK_LOADERS: (ChunkLoader | null)[] = [
   () => import('./stages/stages-601-700.json'),
   () => import('./stages/stages-701-800.json'),
   () => import('./stages/stages-801-900.json'),
-  import.meta.env.DEV ? () => import('./stages/stages-901-1000.json') : null,
+  () => import('./stages/stages-901-1000.json'),
 ];
 
 /** 플레이할 수 있는 캠페인 스테이지 수 */
