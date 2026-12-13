@@ -51,7 +51,9 @@ def make(sid):
         f'(each cell is a {CELL}x{CELL} square{", the grid is vertically centred" if oy else ""}). '
         'Turn it into a game icon sheet: in EVERY cell keep ONLY the single object named below, remove everything else '
         '(people, hands, animals, furniture, neighbouring objects, background), and complete any part that was cut off '
-        'or covered. Keep each object in exactly the same cell, centred, about the same size, with clear empty space '
+        'or covered. Copy each object EXACTLY as it is drawn in its crop (same structure, same number of parts, same colours '
+        'and patterns, same angle); do NOT replace it with a typical or generic version of its name, the name is only a hint. '
+        'Keep each object in exactly the same cell, centred, about the same size, with clear empty space '
         'between cells; never move an object into another cell and never add new objects. Keep the exact same flat '
         'cartoon drawing style, colours, thick dark outlines, angle and shape as in the crop. Fully transparent '
         'background, no grid lines, no text.\n'
@@ -68,22 +70,30 @@ def split(sid, png):
     n = len(boxes)
     rows, size = grid(n)
     out = Image.open(png).convert('RGBA')
-    if out.size != size:
-        out = out.resize(size, Image.LANCZOS)
-    oy = (size[1] - rows * CELL) // 2
+    W, H = out.size
+    if abs(W / H - size[0] / size[1]) < 0.02:
+        # same layout as the source sheet (just rescaled)
+        k = W / size[0]
+        cw = ch = CELL * k
+        ox, oy = 0, (H - rows * ch) / 2
+    else:
+        # Codex reflowed the sheet to another canvas: assume the same 4-column grid spread over the whole image
+        cw, ch, ox, oy = W / COLS, H / rows, 0, 0
+        print(f'  reflowed canvas {W}x{H}: using {COLS}x{rows} cells of {cw:.0f}x{ch:.0f}')
     os.makedirs(f'{ROOT}/icons/{sid}', exist_ok=True)
     a = out.getchannel('A')
     for i in range(n):
-        cx, cy = (i % COLS) * CELL, oy + (i // COLS) * CELL
-        cell = out.crop((cx, cy, cx + CELL, cy + CELL))
+        cx, cy = ox + (i % COLS) * cw, oy + (i // COLS) * ch
+        cell = out.crop((round(cx), round(cy), round(cx + cw), round(cy + ch)))
+        CW, CH = cell.size
         bb = cell.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()
         if not bb:
             print(f'  {i}: EMPTY cell')
             continue
-        edge = bb[0] == 0 or bb[1] == 0 or bb[2] == CELL or bb[3] == CELL
+        edge = bb[0] == 0 or bb[1] == 0 or bb[2] == CW or bb[3] == CH
         cell.crop(bb).save(f'{ROOT}/icons/{sid}/{i}.png')
         print(f'  {i}: {bb[2] - bb[0]}x{bb[3] - bb[1]}' + ('  TOUCHES CELL EDGE' if edge else ''))
-    print('opaque pixels share:', round(sum(1 for v in a.getdata() if v > 24) / (size[0] * size[1]), 3))
+    print('opaque pixels share:', round(sum(1 for v in a.getdata() if v > 24) / (W * H), 3))
 
 
 if __name__ == '__main__':

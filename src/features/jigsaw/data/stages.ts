@@ -624,6 +624,16 @@ const BASE_STAGES: JigsawStage[] = [
     { id: 669, title: '벨루가 물방울 고리 쇼', subtitle: '동그랗게 후~', image: '/images/jigsaw/beluga-bubble-ring-show.webp', rows: 6, cols: 7, tint: '#4888c8' },
     { id: 671, title: '메주 쑤는 날', subtitle: '처마 밑에 주렁주렁', image: '/images/jigsaw/meju-making-day.webp', rows: 5, cols: 6, tint: '#b08850' },
     { id: 672, title: '코르크 마을', subtitle: '동글동글 마개 집', image: '/images/jigsaw/cork-village.webp', rows: 5, cols: 6, tint: '#c09060' },
+    { id: 673, title: '소라게 집 시장', subtitle: '이 집은 좀 크려나', image: '/images/jigsaw/hermit-crab-shell-market.webp', rows: 6, cols: 7, tint: '#e88870' },
+    { id: 674, title: '티백 마을', subtitle: '찻잔 연못에 김이 폴폴', image: '/images/jigsaw/teabag-village.webp', rows: 6, cols: 6, tint: '#88a858' },
+    { id: 675, title: '하늘다람쥐 활공 학교', subtitle: '팔 벌리고 휘익', image: '/images/jigsaw/flying-squirrel-school.webp', rows: 6, cols: 7, tint: '#a87848' },
+    { id: 676, title: '장승 마을 어귀', subtitle: '어서 오세요, 우리 마을', image: '/images/jigsaw/jangseung-village-gate.webp', rows: 6, cols: 6, tint: '#b86838' },
+    { id: 677, title: '허수아비 축제', subtitle: '참새도 놀러 왔어요', image: '/images/jigsaw/scarecrow-festival.webp', rows: 6, cols: 6, tint: '#e0a830' },
+    { id: 678, title: '나비 정원', subtitle: '번데기에서 팔랑팔랑', image: '/images/jigsaw/butterfly-garden.webp', rows: 6, cols: 6, tint: '#e888b8' },
+    { id: 679, title: '클립 마을', subtitle: '책상 위 사무용품 동네', image: '/images/jigsaw/paperclip-village.webp', rows: 6, cols: 7, tint: '#5888d8' },
+    { id: 681, title: '대게 축제', subtitle: '항구 가득 빨간 대게', image: '/images/jigsaw/snow-crab-harbor-festival.webp', rows: 6, cols: 6, tint: '#d84838' },
+    { id: 682, title: '엿장수', subtitle: '가위 소리 철컥철컥', image: '/images/jigsaw/yeot-candy-peddler.webp', rows: 5, cols: 6, tint: '#c89858' },
+    { id: 683, title: '우는토끼 건초 마을', subtitle: '겨울 준비는 끝!', image: '/images/jigsaw/pika-haystack-village.webp', rows: 6, cols: 6, tint: '#a8a068' },
 ];
 
 /** DEV only: `/jigsaw?fake=1000` pads the list with copies of the real stages to test large stage counts. */

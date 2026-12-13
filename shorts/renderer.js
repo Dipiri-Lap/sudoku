@@ -20,7 +20,8 @@ export const shortsRenderer = function ({a,b,diffs,stage,gains,title,winners,sty
     const k = IW/ia.width, S=ia.width/1000, CX=ia.width/2, CY=ia.height/2;
     const pts = diffs.map(d => ({px:(CX+S*d.topPosition.x)*k, py:(CY-S*d.topPosition.y)*k, r:Math.max(42, Math.max(d.colSize.x,d.colSize.y)*S*k/2+14)})).sort((p,q)=>p.px-q.px);
     const nD = pts.length;
-    const T_HOOK=1.5, T_CD=30, T_END=T_HOOK+T_CD, T_REV=T_END+0.8, REV_STEP=0.7, T_CTA=T_REV+nD*REV_STEP+0.4, T_TOTAL=T_CTA+4.2;
+    // v4 (2026-12-11): style.cd = countdown seconds (default 30), style.tail = end-card seconds (default 4.2). Short format: cd 12, tail 2.5, 4 diffs.
+    const T_HOOK=1.5, T_CD=ST.cd||30, T_END=T_HOOK+T_CD, T_REV=T_END+0.8, REV_STEP=0.7, T_CTA=T_REV+nD*REV_STEP+0.4, T_TOTAL=T_CTA+(ST.tail||4.2);
     window.__total=T_TOTAL;
     const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();};
     const ease = t => 1-Math.pow(1-Math.min(Math.max(t,0),1),3);
