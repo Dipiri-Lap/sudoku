@@ -7,7 +7,7 @@ import { ARROW_MAX_STAGE } from './limits';
  * 묶음은 scripts/split-arrow-stages.mjs 가 stages.full.json 에서 만든다.
  *
  * 공개 범위(ARROW_MAX_STAGE)보다 뒤에 있는 묶음은 DEV 조건을 걸어 배포 빌드에서 빠지게 한다(DEV 가 false 로 치환되어 파일 자체가 빠진다).
- * 지금은 930까지 공개라 901~1000 묶음도 배포에 실린다 — 931~1000 데이터는 들어 있지만 loadStage 가 범위 밖이라 열지 않는다.
+ * 지금은 1000까지 전부 공개라 모든 묶음이 배포에 실린다.
  */
 type ChunkLoader = () => Promise<{ default: unknown }>;
 const CHUNK_LOADERS: (ChunkLoader | null)[] = [
