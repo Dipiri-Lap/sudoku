@@ -495,6 +495,28 @@ export const SHAPES: MaskShape[] = [
   // 층 사이 윤곽선은 초록에 흡수돼 한 덩어리 트리가 된다. xmastree_1(빨간 장식볼 5개), xmastree_2(노란 별), xmastree_3(갈색 기둥)이
   // 부분 마스크이고 초록 트리가 기본 영역이다. 판에서 차지하는 칸이 적어 36칸 이상으로 만든다.
   shapeFromGrid('xmastree', 24),
+  // 산타 모자(일러스트) — gpt-image 로 원본 규격에 맞춰 그린 PNG(generated-images/arrow-shapes/santahat.png), image-to-arrow-mask.ts 로 자동 변환.
+  // 첫 그림은 흰 방울이 흰 털 테두리에 맞닿아 윤곽선이 흡수되자 한 덩어리로 붙었다 — 같은 색 부분 사이에 배경 틈을 두게 다시 그렸다.
+  // 털이 배경과 같은 순백이라 --hole-min 1. santahat_1(흰 털·방울), santahat_2(초록 잎)가 부분 마스크이고 빨간 모자가 기본 영역이다.
+  shapeFromGrid('santahat', 24),
+  // 벙어리장갑(일러스트) — gpt-image 로 원본 규격에 맞춰 그린 PNG(generated-images/arrow-shapes/mitten.png), image-to-arrow-mask.ts 로 자동 변환.
+  // 흰 손목 털이 배경과 같은 순백이라 --hole-min 1. 부분 마스크: 흰 손목 털, 빨간 하트. 기본 영역: 파란 장갑.
+  shapeFromGrid('mitten', 24),
+  // 컵케이크(일러스트) — gpt-image 로 원본 규격에 맞춰 그린 PNG(generated-images/arrow-shapes/cupcake.png), image-to-arrow-mask.ts 로 자동 변환.
+  // 크림 층·컵 주름의 윤곽선은 흡수돼 각각 한 덩어리가 된다. 부분 마스크: 하늘색 컵, 빨간 체리. 기본 영역: 분홍 크림.
+  shapeFromGrid('cupcake', 24),
+  // 무지개와 구름(일러스트) — gpt-image 로 원본 규격에 맞춰 그린 PNG(generated-images/arrow-shapes/rainbow.png), image-to-arrow-mask.ts 로 자동 변환.
+  // 띠가 가늘어 36칸 이상. 흰 구름이 배경과 같은 순백이라 --hole-min 1. 부분 마스크: 빨강 띠, 주황 띠, 노랑 띠, 파랑 띠, 초록 띠. 기본 영역: 흰 구름.
+  shapeFromGrid('rainbow', 24),
+  // 아이스크림콘(일러스트) — gpt-image 로 원본 규격에 맞춰 그린 PNG(generated-images/arrow-shapes/icecream.png), image-to-arrow-mask.ts 로 자동 변환.
+  // 콘의 격자무늬 윤곽선은 흡수돼 한 덩어리 콘이 된다. 판에서 차지하는 칸이 적어 36칸 이상. 부분 마스크: 연갈색 콘, 민트 스쿱. 기본 영역: 분홍 스쿱.
+  shapeFromGrid('icecream', 24),
+  // 버섯(일러스트) — gpt-image 로 원본 규격에 맞춰 그린 PNG(generated-images/arrow-shapes/mushroom.png), image-to-arrow-mask.ts 로 자동 변환.
+  // 흰 점 5개가 빨간 갓 안에 갇힌 순백이라 --hole-min 1(켜 두면 점이 구멍이 된다). 부분 마스크: 베이지 기둥, 흰 점. 기본 영역: 빨간 갓.
+  shapeFromGrid('mushroom', 24),
+  // 성(일러스트) — gpt-image 로 원본 규격에 맞춰 그린 PNG(generated-images/arrow-shapes/castle.png), image-to-arrow-mask.ts 로 자동 변환.
+  // 1000번 기념 판. 34~36칸에선 처마가 이어져 지붕 셋이 붙으므로 38칸 이상. 부분 마스크: 파란 지붕, 노란 문. 기본 영역: 연보라 성벽.
+  shapeFromGrid('castle', 24),
 ];
 
 /**

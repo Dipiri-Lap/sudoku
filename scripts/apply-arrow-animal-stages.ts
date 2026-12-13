@@ -605,6 +605,86 @@ const SLOTS: { level: number; shape: string; sides?: number[]; counts?: number[]
       restPalette: ['#10b911', '#0d9f0e', '#36c437'], // 초록 트리
     },
   },
+  // 산타 모자 — image-to-arrow-mask.ts 출력 설정. 빨간 모자(기본), 흰 털·방울, 초록 잎.
+  {
+    level: 940, shape: '산타 모자', sides: [34, 36, 38], counts: [80, 95, 110, 125, 140, 160, 180], minCells: 3,
+    multi: {
+      parts: [
+        { key: 'santahat_1', palette: ['#fdfdfc', '#dad9d9', '#eeeeed'] }, // 흰 털·방울
+        { key: 'santahat_2', palette: ['#1ac209', '#16a708', '#3fcc30'] }, // 초록 잎
+      ],
+      restPalette: ['#fa0101', '#d70101', '#fb2a29'], // 빨간 모자
+    },
+  },
+  // 벙어리장갑 — image-to-arrow-mask.ts 출력 설정. 파란 장갑(기본), 흰 손목 털, 빨간 하트.
+  {
+    level: 950, shape: '벙어리장갑', sides: [34, 36, 38], counts: [80, 95, 110, 125, 140, 160, 180], minCells: 3,
+    multi: {
+      parts: [
+        { key: 'mitten_1', palette: ['#fdfcfc', '#d9d9d9', '#eeeded'] }, // 흰 손목 털
+        { key: 'mitten_2', palette: ['#fc0101', '#d90101', '#fc2a29'] }, // 빨간 하트
+      ],
+      restPalette: ['#016dfd', '#015ed9', '#2985fd'], // 파란 장갑
+    },
+  },
+  // 컵케이크 — image-to-arrow-mask.ts 출력 설정. 분홍 크림(기본), 하늘색 컵, 빨간 체리.
+  {
+    level: 960, shape: '컵케이크', sides: [34, 36, 38], counts: [80, 95, 110, 125, 140, 160, 180], minCells: 3,
+    multi: {
+      parts: [
+        { key: 'cupcake_1', palette: ['#7fd4fb', '#6db6d8', '#93dbfc'] }, // 하늘색 컵
+        { key: 'cupcake_2', palette: ['#fa0201', '#d70101', '#fb2a2a'] }, // 빨간 체리
+      ],
+      restPalette: ['#fc97c5', '#d982a9', '#fda7ce'], // 분홍 크림
+    },
+  },
+  // 무지개와 구름 — image-to-arrow-mask.ts 출력 설정. 흰 구름(기본), 빨강 띠, 주황 띠, 노랑 띠, 파랑 띠, 초록 띠.
+  {
+    level: 970, shape: '무지개와 구름', sides: [36, 38, 40], counts: [80, 95, 110, 125, 140, 160, 180], minCells: 3,
+    multi: {
+      parts: [
+        { key: 'rainbow_1', palette: ['#fb060e', '#d8050c', '#fc2e35'] }, // 빨강 띠
+        { key: 'rainbow_2', palette: ['#fc7201', '#d96201', '#fd892a'] }, // 주황 띠
+        { key: 'rainbow_3', palette: ['#fde403', '#dac403', '#fee82c'] }, // 노랑 띠
+        { key: 'rainbow_4', palette: ['#0183fb', '#0171d8', '#2997fc'] }, // 파랑 띠
+        { key: 'rainbow_5', palette: ['#1bc221', '#17a71c', '#40cb44'] }, // 초록 띠
+      ],
+      restPalette: ['#fdfdfd', '#dadada', '#eeeeee'], // 흰 구름
+    },
+  },
+  // 아이스크림콘 — image-to-arrow-mask.ts 출력 설정. 분홍 스쿱(기본), 연갈색 콘, 민트 스쿱.
+  {
+    level: 980, shape: '아이스크림콘', sides: [36, 38, 40], counts: [80, 95, 110, 125, 140, 160, 180], minCells: 3,
+    multi: {
+      parts: [
+        { key: 'icecream_1', palette: ['#fcc474', '#d8a964', '#fcce8a'] }, // 연갈색 콘
+        { key: 'icecream_2', palette: ['#98faac', '#83d794', '#a9fbb9'] }, // 민트 스쿱
+      ],
+      restPalette: ['#fd99b7', '#da839d', '#fda9c2'], // 분홍 스쿱
+    },
+  },
+  // 버섯 — image-to-arrow-mask.ts 출력 설정. 빨간 갓(기본), 베이지 기둥, 흰 점.
+  {
+    level: 990, shape: '버섯', sides: [34, 36, 38], counts: [80, 95, 110, 125, 140, 160, 180], minCells: 3,
+    multi: {
+      parts: [
+        { key: 'mushroom_1', palette: ['#f6d2a0', '#d4b489', '#f8d9af'] }, // 베이지 기둥
+        { key: 'mushroom_2', palette: ['#fefdfd', '#dadad9', '#eeeeee'] }, // 흰 점
+      ],
+      restPalette: ['#fb0201', '#d80201', '#fc2a2a'], // 빨간 갓
+    },
+  },
+  // 성 — image-to-arrow-mask.ts 출력 설정. 연보라 성벽(기본), 파란 지붕, 노란 문.
+  {
+    level: 1000, shape: '성', sides: [38, 40, 42], counts: [80, 95, 110, 125, 140, 160, 180], mult: 1.6, minCells: 3,
+    multi: {
+      parts: [
+        { key: 'castle_1', palette: ['#0080fd', '#006ed9', '#2994fd'] }, // 파란 지붕
+        { key: 'castle_2', palette: ['#fede03', '#dabf03', '#fee42c'] }, // 노란 문
+      ],
+      restPalette: ['#d4a6fa', '#b68fd7', '#dbb4fb'], // 연보라 성벽
+    },
+  },
   // UFO — 이미지 색에 맞춰 파란 돔, 주황 창, 하늘색 빛줄기, 회색 접시(기본)를 영역으로 나눈다. 주위에 떠 있는 별과 구슬은 제외했다.
   {
     level: 440, shape: 'UFO', sides: [30, 32], counts: [56, 66, 76, 88],
