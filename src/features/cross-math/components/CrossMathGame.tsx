@@ -34,6 +34,7 @@ import { useCrossumTheme } from '../stage/theme';
 import CrossumThemeModal from './CrossumThemeModal';
 import '../styles/CrossMath.css';
 import '../styles/CrossMathThemes.css';
+import { showNextAd } from '../../../utils/nextAdBreak';
 
 interface Tile {
   id: number;
@@ -495,8 +496,7 @@ const CrossMathGame: React.FC = () => {
   /** 스테이지를 깬 뒤 다음으로 넘어갈 때 — 전면 광고를 한 번 띄운다 */
   const goNextStage = useCallback((n: number) => {
     const proceed = () => { resumeBgm(); void runStageRef.current?.(n); };
-    if (import.meta.env.DEV || !window.adBreak) { proceed(); return; }
-    window.adBreak({ type: 'next', name: 'crossum-stage-complete', adBreakDone: proceed });
+    showNextAd('crossum-stage-complete', proceed);
   }, []);
 
   const runStage = useCallback(async (n: number) => {

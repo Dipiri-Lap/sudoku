@@ -23,6 +23,7 @@ import { CalendarDays } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../../i18n';
 import { localeHref } from '../../../i18n/locale';
+import { showNextAd } from '../../../utils/nextAdBreak';
 
 const SudokuGame: React.FC = () => {
     const { t } = useTranslation('sudoku');
@@ -76,8 +77,7 @@ const SudokuGame: React.FC = () => {
     }, []);
 
     const handleNextWithAd = (url: string) => {
-        if (import.meta.env.DEV || !window.adBreak) { navigate(url); return; }
-        window.adBreak({ type: 'next', name: 'level-complete', adBreakDone: () => navigate(url) });
+        showNextAd('level-complete', () => navigate(url));
     };
 
     const [showBeginnerTutorial, setShowBeginnerTutorial] = useState(false);

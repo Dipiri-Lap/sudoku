@@ -25,6 +25,7 @@ import { Buddy } from './Buddy';
 import { shareClear, saveClearCard, type ShareCardInput } from '../utils/shareCard';
 import { BUDDY_SKINS, useBuddySkins, type BuddySkin } from '../data/buddySkins';
 import { stageTitle } from '../utils/stageTitle';
+import { showNextAd } from '../../../utils/nextAdBreak';
 
 /* ---------- sound ---------- */
 let audioCtx: AudioContext | null = null;
@@ -1335,11 +1336,7 @@ export default function JigsawGame() {
     /** 스테이지를 깬 뒤 다음으로 넘어갈 때 — 전면 광고를 한 번 띄운다(다른 게임과 같은 방식) */
     const goNextWithAd = (s: JigsawStage) => {
         bgm.stop();
-        if (import.meta.env.DEV || !window.adBreak) {
-            play(s);
-            return;
-        }
-        window.adBreak({ type: 'next', name: 'jigsaw-stage-complete', adBreakDone: () => play(s) });
+        showNextAd('jigsaw-stage-complete', () => play(s));
     };
 
     const play = (s: JigsawStage) => {

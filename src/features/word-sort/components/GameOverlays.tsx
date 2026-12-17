@@ -8,6 +8,7 @@ import { useWordSort } from '../context/WordSortContext';
 import { useWordSortUI } from '../context/WordSortUIContext';
 import levelsKo from '../data/levels.json';
 import levelsEn from '../data/levels_en.json';
+import { showNextAd } from '../../../utils/nextAdBreak';
 
 interface GameOverlaysProps {
     showResumeConfirm: boolean;
@@ -30,12 +31,7 @@ export const GameOverlays: React.FC<GameOverlaysProps> = ({
     const handleNextLevel = () => {
         if (isLastLevel) { setShowComingSoon(true); return; }
         const url = `/word-sort/play?level=${state.level + 1}`;
-        if (import.meta.env.DEV || !window.adBreak) { navigate(url); return; }
-        try {
-            window.adBreak({ type: 'next', name: 'level-complete', adBreakDone: () => navigate(url) });
-        } catch {
-            navigate(url);
-        }
+        showNextAd('level-complete', () => navigate(url));
     };
     const {
         tutorialStep,

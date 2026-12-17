@@ -18,6 +18,7 @@ import type { QueensDailyLevel } from '../../daily/data/loader';
 import DailyPushPrompt from '../../daily/components/DailyPushPrompt';
 import { challengeTitle } from '../../../common/utils/localizedData';
 import { frameClass, frameStyle } from '../../../common/data/avatarFrames';
+import { showNextAd } from '../../../utils/nextAdBreak';
 
 type LevelData = {
   id: number;
@@ -505,15 +506,7 @@ const QueensGame: React.FC<QueensGameProps> = ({ daily }) => {
   }, [levelIdx]);
 
   const handleNextLevel = useCallback(() => {
-    if (import.meta.env.DEV || !window.adBreak) {
-      goToNextLevel();
-      return;
-    }
-    window.adBreak({
-      type: 'next',
-      name: 'level-complete',
-      adBreakDone: () => goToNextLevel(),
-    });
+    showNextAd('level-complete', () => goToNextLevel());
   }, [goToNextLevel]);
 
   const removeMarkAnimated = useCallback((key: string) => {

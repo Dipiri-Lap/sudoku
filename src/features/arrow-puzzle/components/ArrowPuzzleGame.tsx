@@ -14,6 +14,7 @@ import ArrowSettingsModal from './ArrowSettingsModal';
 import { useCoins } from '../../../context/CoinContext';
 import { auth, logEvent } from '../../../firebase';
 import '../styles/ArrowPuzzle.css';
+import { showNextAd } from '../../../utils/nextAdBreak';
 
 const CLEAR_COIN_REWARD = 10; // 다른 게임과 동일한 클리어 보상 액수
 
@@ -922,8 +923,7 @@ const ArrowPuzzleGame: React.FC = () => {
 
   /** 스테이지를 깬 뒤 다음으로 넘어갈 때 — 전면 광고를 한 번 띄운다(다른 게임과 같은 방식) */
   const handleNextStage = useCallback((next: number) => {
-    if (import.meta.env.DEV || !window.adBreak) { handleSelectStage(next); return; }
-    window.adBreak({ type: 'next', name: 'arrow-stage-complete', adBreakDone: () => handleSelectStage(next) });
+    showNextAd('arrow-stage-complete', () => handleSelectStage(next));
   }, [handleSelectStage]);
 
   const handleDevStageGo = () => {

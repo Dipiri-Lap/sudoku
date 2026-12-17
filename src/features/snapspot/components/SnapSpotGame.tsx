@@ -12,6 +12,7 @@ import { useCoins } from '../../../context/CoinContext';
 import { useSnapSpotProgress } from '../../../context/SnapSpotProgressContext';
 import { auth, logEvent } from '../../../firebase';
 import '../styles/SnapSpotGame.css';
+import { showNextAd } from '../../../utils/nextAdBreak';
 
 export type SnapSpotMode = 'normal' | 'time-attack' | 'stage' | 'arcade';
 
@@ -677,14 +678,14 @@ const SnapSpotGame: React.FC<Props> = ({ mode }) => {
   const handleNextStage = useCallback(() => {
     playBtnSfx();
     bgmRef.current?.play().catch(() => {});
-    if (IS_DEV || !window.adBreak) { setStageId(s => s + 1); return; }
-    window.adBreak({ type: 'next', name: 'stage-clear', adBreakDone: () => setStageId(s => s + 1) });
+    if (IS_DEV) { setStageId(s => s + 1); return; }
+    showNextAd('stage-clear', () => setStageId(s => s + 1));
   }, [playBtnSfx]);
 
   const handleRestart = useCallback(() => {
     playBtnSfx();
-    if (IS_DEV || !window.adBreak) { navigate(0); return; }
-    window.adBreak({ type: 'next', name: 'game-over-restart', adBreakDone: () => navigate(0) });
+    if (IS_DEV) { navigate(0); return; }
+    showNextAd('game-over-restart', () => navigate(0));
   }, [navigate, playBtnSfx]);
 
   // ── Zoom buttons ────────────────────────────────────────────────────────────
