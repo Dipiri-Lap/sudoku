@@ -634,6 +634,16 @@ const BASE_STAGES: JigsawStage[] = [
     { id: 681, title: '대게 축제', subtitle: '항구 가득 빨간 대게', image: '/images/jigsaw/snow-crab-harbor-festival.webp', rows: 6, cols: 6, tint: '#d84838' },
     { id: 682, title: '엿장수', subtitle: '가위 소리 철컥철컥', image: '/images/jigsaw/yeot-candy-peddler.webp', rows: 5, cols: 6, tint: '#c89858' },
     { id: 683, title: '우는토끼 건초 마을', subtitle: '겨울 준비는 끝!', image: '/images/jigsaw/pika-haystack-village.webp', rows: 6, cols: 6, tint: '#a8a068' },
+    { id: 684, title: '눈표범 산꼭대기 찻집', subtitle: '따끈한 차 한 잔', image: '/images/jigsaw/snow-leopard-tea-house.webp', rows: 6, cols: 6, tint: '#7898b8' },
+    { id: 685, title: '귀상어 공사장', subtitle: '머리로 땅땅땅', image: '/images/jigsaw/hammerhead-construction.webp', rows: 6, cols: 7, tint: '#3898a8' },
+    { id: 686, title: '불가사리 해변 청소', subtitle: '바다를 깨끗하게', image: '/images/jigsaw/starfish-beach-cleanup.webp', rows: 6, cols: 6, tint: '#f09058' },
+    { id: 687, title: '병뚜껑 마을', subtitle: '데굴데굴 뚜껑 바퀴', image: '/images/jigsaw/bottle-cap-village.webp', rows: 6, cols: 6, tint: '#e05848' },
+    { id: 688, title: '눈 내린 장독대', subtitle: '항아리마다 하얀 모자', image: '/images/jigsaw/jangdokdae-snow-morning.webp', rows: 6, cols: 6, tint: '#a87850' },
+    { id: 689, title: '친칠라 모래 목욕 스파', subtitle: '데굴데굴 보송보송', image: '/images/jigsaw/chinchilla-sand-spa.webp', rows: 7, cols: 7, tint: '#a8a0b0' },
+    { id: 691, title: '키위새 키위 농장', subtitle: '보송보송 키위 수확', image: '/images/jigsaw/kiwi-bird-orchard.webp', rows: 5, cols: 6, tint: '#78a840' },
+    { id: 692, title: '도미노 마을', subtitle: '하나 밀면 우르르', image: '/images/jigsaw/domino-village.webp', rows: 5, cols: 6, tint: '#d84848' },
+    { id: 693, title: '호빵 찜기 동네 가게', subtitle: '호호 불어 먹어요', image: '/images/jigsaw/hoppang-steamer-shop.webp', rows: 6, cols: 6, tint: '#e86848' },
+    { id: 694, title: '어린이 핸드벨 공연', subtitle: '딸랑딸랑 화음', image: '/images/jigsaw/kids-handbell-concert.webp', rows: 6, cols: 7, tint: '#c84848' },
 ];
 
 /** DEV only: `/jigsaw?fake=1000` pads the list with copies of the real stages to test large stage counts. */
