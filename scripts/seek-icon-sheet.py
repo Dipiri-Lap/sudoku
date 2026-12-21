@@ -7,6 +7,8 @@ The source sheet is a 4-column grid of 256px cells (1024 wide), each holding the
 shrunk to ~190px and centred, with wide white gutters so objects stay inside their own cell.
 """
 import json, math, os, sys
+import numpy as np
+from scipy import ndimage
 from PIL import Image
 
 ROOT = 'generated-images/seek-stages'
@@ -82,6 +84,14 @@ def split(sid, png):
         print(f'  reflowed canvas {W}x{H}: using {COLS}x{rows} cells of {cw:.0f}x{ch:.0f}')
     os.makedirs(f'{ROOT}/icons/{sid}', exist_ok=True)
     a = out.getchannel('A')
+    # objects sometimes poke into a neighbouring cell: give every connected blob to the cell holding most of it
+    lab, cnt = ndimage.label(np.asarray(a) > 24, structure=np.ones((3, 3)))
+    ys, xs = np.nonzero(lab)
+    cell_of = np.clip(((ys - oy) // ch).astype(int), 0, rows - 1) * COLS + np.clip(((xs - ox) // cw).astype(int), 0, COLS - 1)
+    votes = np.zeros((cnt + 1, rows * COLS), int)
+    np.add.at(votes, (lab[ys, xs], cell_of), 1)
+    owner = votes.argmax(1)
+    owner[0] = -1
     for i in range(n):
         cx, cy = ox + (i % COLS) * cw, oy + (i // COLS) * ch
         cell = out.crop((round(cx), round(cy), round(cx + cw), round(cy + ch)))
@@ -91,6 +101,16 @@ def split(sid, png):
             print(f'  {i}: EMPTY cell')
             continue
         edge = bb[0] == 0 or bb[1] == 0 or bb[2] == CW or bb[3] == CH
+        if edge:
+            # cut by blobs instead of by the cell so nothing is chopped off or left over from a neighbour
+            m = Image.fromarray(((owner[lab] == i) * 255).astype('uint8'))
+            whole = Image.new('RGBA', out.size, (0, 0, 0, 0))
+            whole.paste(out, (0, 0), m)
+            fb = m.getbbox()
+            if fb and fb[2] - fb[0] < cw * 1.4 and fb[3] - fb[1] < ch * 1.4:
+                whole.crop(fb).save(f'{ROOT}/icons/{sid}/{i}.png')
+                print(f'  {i}: {fb[2] - fb[0]}x{fb[3] - fb[1]}  crossed its cell, cut by shape')
+                continue
         cell.crop(bb).save(f'{ROOT}/icons/{sid}/{i}.png')
         print(f'  {i}: {bb[2] - bb[0]}x{bb[3] - bb[1]}' + ('  TOUCHES CELL EDGE' if edge else ''))
     print('opaque pixels share:', round(sum(1 for v in a.getdata() if v > 24) / (W * H), 3))

@@ -644,6 +644,29 @@ const BASE_STAGES: JigsawStage[] = [
     { id: 692, title: '도미노 마을', subtitle: '하나 밀면 우르르', image: '/images/jigsaw/domino-village.webp', rows: 5, cols: 6, tint: '#d84848' },
     { id: 693, title: '호빵 찜기 동네 가게', subtitle: '호호 불어 먹어요', image: '/images/jigsaw/hoppang-steamer-shop.webp', rows: 6, cols: 6, tint: '#e86848' },
     { id: 694, title: '어린이 핸드벨 공연', subtitle: '딸랑딸랑 화음', image: '/images/jigsaw/kids-handbell-concert.webp', rows: 6, cols: 7, tint: '#c84848' },
+    { id: 695, title: '웜뱃 땅굴 지하철', subtitle: '다음 역은 당근역', image: '/images/jigsaw/wombat-subway.webp', rows: 6, cols: 7, tint: '#a87850' },
+    { id: 696, title: '퍼핀 생선 시장', subtitle: '오늘 잡은 싱싱한 생선', image: '/images/jigsaw/puffin-fish-market.webp', rows: 5, cols: 6, tint: '#f08838' },
+    { id: 697, title: '욕실 마을', subtitle: '치약 집과 비누 다리', image: '/images/jigsaw/bathroom-village.webp', rows: 6, cols: 7, tint: '#58b8c8' },
+    { id: 698, title: '곶감 말리는 날', subtitle: '처마 밑 주황 커튼', image: '/images/jigsaw/persimmon-drying-day.webp', rows: 6, cols: 6, tint: '#e88838' },
+    { id: 699, title: '어린이 컬링 대회', subtitle: '쓱싹쓱싹 조금만 더!', image: '/images/jigsaw/kids-curling-match.webp', rows: 6, cols: 7, tint: '#68a8d8' },
+    { id: 701, title: '매너티 해초 샐러드 바', subtitle: '아삭아삭 바다 한 접시', image: '/images/jigsaw/manatee-salad-bar.webp', rows: 5, cols: 6, tint: '#58a8a0' },
+    { id: 702, title: '카세트테이프 마을', subtitle: '되감으면 다시 어제', image: '/images/jigsaw/cassette-village.webp', rows: 6, cols: 6, tint: '#e070a0' },
+    { id: 703, title: '강강술래', subtitle: '보름달 아래 손에 손잡고', image: '/images/jigsaw/ganggangsullae-night.webp', rows: 6, cols: 6, tint: '#3858a0' },
+    { id: 704, title: '종이비행기 날리기 대회', subtitle: '멀리멀리 날아라', image: '/images/jigsaw/paper-plane-contest.webp', rows: 6, cols: 6, tint: '#58b0e0' },
+    { id: 705, title: '날다람쥐 택배', subtitle: '나무에서 나무로 슝', image: '/images/jigsaw/flying-squirrel-courier.webp', rows: 7, cols: 7, tint: '#c88048' },
+    { id: 706, title: '마카롱 마을', subtitle: '크림 사이 달콤한 집', image: '/images/jigsaw/macaron-village.webp', rows: 5, cols: 6, tint: '#f0a0b8' },
+    { id: 707, title: '사물놀이 한마당', subtitle: '덩덕쿵덕 신명 나게', image: '/images/jigsaw/samulnori-yard.webp', rows: 6, cols: 7, tint: '#d85040' },
+    { id: 708, title: '학교 앞 문방구', subtitle: '백 원만 더 있으면', image: '/images/jigsaw/school-stationery-shop.webp', rows: 6, cols: 6, tint: '#f0b840' },
+    { id: 709, title: '왈라비 트램폴린 파크', subtitle: '천장까지 폴짝', image: '/images/jigsaw/wallaby-trampoline-park.webp', rows: 6, cols: 7, tint: '#f08838' },
+    { id: 711, title: '만타가오리 바다 관광', subtitle: '등에 타고 산호 구경', image: '/images/jigsaw/manta-sea-tour.webp', rows: 5, cols: 6, tint: '#3070b8' },
+    { id: 712, title: '옥수수 마을', subtitle: '팝콘 구름이 둥실', image: '/images/jigsaw/corn-village.webp', rows: 5, cols: 6, tint: '#f0c030' },
+    { id: 713, title: '비 오는 날 전 부치기', subtitle: '지글지글 빗소리', image: '/images/jigsaw/rainy-day-jeon.webp', rows: 6, cols: 6, tint: '#6888a8' },
+    { id: 714, title: '봅슬레이 경주', subtitle: '얼음길을 쌩쌩', image: '/images/jigsaw/bobsleigh-race.webp', rows: 6, cols: 6, tint: '#58a8e0' },
+    { id: 715, title: '오카피 양말 가게', subtitle: '줄무늬 다리에 딱이야', image: '/images/jigsaw/okapi-sock-shop.webp', rows: 7, cols: 7, tint: '#a06848' },
+    { id: 716, title: '통조림 마을', subtitle: '뚜껑 지붕 달그락', image: '/images/jigsaw/can-village.webp', rows: 5, cols: 6, tint: '#58a0a8' },
+    { id: 717, title: '꽃신 가게', subtitle: '한 땀 한 땀 고운 신', image: '/images/jigsaw/flower-shoe-shop.webp', rows: 6, cols: 6, tint: '#e07898' },
+    { id: 718, title: '어린이 테니스 교실', subtitle: '공이 자꾸 도망가요', image: '/images/jigsaw/kids-tennis-class.webp', rows: 6, cols: 7, tint: '#e07840' },
+    { id: 719, title: '장수풍뎅이 씨름 대회', subtitle: '그루터기 위 한판 승부', image: '/images/jigsaw/beetle-wrestling.webp', rows: 6, cols: 7, tint: '#a05838' },
 ];
 
 /** DEV only: `/jigsaw?fake=1000` pads the list with copies of the real stages to test large stage counts. */
@@ -725,6 +748,8 @@ const RESERVED_MASTERPIECES: JigsawStage[] = [
     { id: 680, title: '델프트의 작은 거리', subtitle: '명화 컬렉션', image: '/images/jigsaw/little-street.webp', rows: 7, cols: 7, tint: '#b85a40' },
     { id: 690, title: '잠자는 집시', subtitle: '명화 컬렉션', image: '/images/jigsaw/sleeping-gypsy.webp', rows: 7, cols: 7, tint: '#2c3c70' },
     { id: 700, title: '씨 뿌리는 사람', subtitle: '명화 컬렉션', image: '/images/jigsaw/the-sower.webp', rows: 7, cols: 7, tint: '#e8c030' },
+    { id: 710, title: '그네', subtitle: '명화 컬렉션', image: '/images/jigsaw/the-swing.webp', rows: 7, cols: 7, tint: '#58988c' },
+    { id: 720, title: '아르놀피니 부부', subtitle: '명화 컬렉션', image: '/images/jigsaw/arnolfini.webp', rows: 7, cols: 7, tint: '#487038' },
 ];
 
 function withMasterpieces(list: JigsawStage[]): JigsawStage[] {
