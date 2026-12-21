@@ -550,7 +550,7 @@ const BASE_STAGES: JigsawStage[] = [
     { id: 587, title: '타자기 마을', subtitle: '타닥타닥 징검다리', image: '/images/jigsaw/typewriter-village.webp', rows: 6, cols: 6, tint: '#88c8a8' },
     { id: 588, title: '라쿤 재활용 센터', subtitle: '분리수거 척척', image: '/images/jigsaw/raccoon-recycling-center.webp', rows: 6, cols: 6, tint: '#58b860' },
     { id: 589, title: '백조 오리배 호수', subtitle: '발을 굴러 둥실둥실', image: '/images/jigsaw/swan-boat-lake.webp', rows: 6, cols: 7, tint: '#68b8e0' },
-    { id: 591, title: '이삿날', subtitle: '새 집에 어서 와요', image: '/images/jigsaw/moving-day.webp', rows: 5, cols: 6, tint: '#e8a858' },
+    { id: 591, title: '집들이', subtitle: '새 집에 어서 와요', image: '/images/jigsaw/housewarming-party.webp', rows: 5, cols: 6, tint: '#e8a858' },
     { id: 592, title: '망원경 속 세계', subtitle: '렌즈 너머 별 호수', image: '/images/jigsaw/telescope-world.webp', rows: 5, cols: 6, tint: '#2c3c78' },
     { id: 593, title: '양 뜨개질 카페', subtitle: '한 코 한 코 포근하게', image: '/images/jigsaw/sheep-knitting-cafe.webp', rows: 6, cols: 6, tint: '#e8a0a8' },
     { id: 594, title: '체육관 피구 시합', subtitle: '휙 피해요!', image: '/images/jigsaw/dodgeball-game.webp', rows: 6, cols: 6, tint: '#d85050' },
