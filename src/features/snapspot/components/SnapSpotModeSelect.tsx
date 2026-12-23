@@ -7,7 +7,7 @@ import { localeHref } from '../../../i18n/locale';
 import { useSnapSpotProgress } from '../../../context/SnapSpotProgressContext';
 
 const IS_DEV = import.meta.env.DEV;
-const MAX_STAGE = 1220;
+const MAX_STAGE = 1225;
 
 // ── Mini visuals ───────────────────────────────────────────────────────────────
 
