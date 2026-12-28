@@ -7,7 +7,7 @@
  */
 
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
-import { join } from 'path';
+import { join, dirname } from 'path';
 import { routes, relatedLinks, alternates, LANGS } from './seo-routes.mjs';
 
 const distDir = 'dist';
@@ -92,12 +92,16 @@ for (const route of routes) {
     );
   }
 
-  // dist/{route}/index.html 생성
-  const dir = join(distDir, route.path);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), html, 'utf-8');
+  // 언어 홈(/en/ 등)은 dist/{lang}/index.html, 나머지는 dist/{route}.html 로 생성한다.
+  // Cloudflare Pages 는 폴더 index.html 을 /route → /route/ 로 308 리디렉션하는데,
+  // canonical·사이트맵은 슬래시 없는 주소라 Search Console 에 "리디렉션이 포함된 페이지"로 잡힌다.
+  // route.html 이면 /route 가 200 으로 바로 응답한다.
+  const isLangHome = route.path in LANGS;
+  const file = isLangHome ? join(distDir, route.path, 'index.html') : join(distDir, `${route.path}.html`);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, html, 'utf-8');
 
-  console.log(`✅ Generated: dist/${route.path}/index.html`);
+  console.log(`✅ Generated: ${file.replace(distDir, 'dist')}`);
 }
 
 console.log('🎉 Prerender complete!');
