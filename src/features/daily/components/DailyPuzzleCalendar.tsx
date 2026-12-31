@@ -142,7 +142,8 @@ const DailyPuzzleCalendar: React.FC = () => {
     const monthRewardDone = monthChallenge ? isChallengeCompleted(monthChallenge.id) : false;
 
     const clearedThisMonth = [...clearedDates].filter(d => d.startsWith(monthKey)).length;
-    const totalThisMonth = puzzles.length;
+    // 문제를 며칠치씩 나눠 올리는 달도 있으므로, 월간 보상이 있으면 그 목표(그 달 일수)를 분모로 쓴다
+    const totalThisMonth = monthChallenge?.progressConfig.target ?? puzzles.length;
 
     const monthKeyShifted = (delta: number) => {
         const d = new Date(year, month - 1 + delta, 1);

@@ -54,6 +54,13 @@
       "puzzlePower": "Poder puzzle +1",
       "nextStage": "Próxima fase"
     },
+    "daily": {
+      "progress": "Imagens de hoje: {{done}} de {{total}}",
+      "nextPicture": "Próxima imagem",
+      "toCalendar": "Ir ao calendário",
+      "monthDone": "Mês completo!",
+      "puzzlePower": "⚡ Poder puzzle +{{pp}}"
+    },
     "over": {
       "title": "Fim de jogo",
       "body": "Seus corações acabaram.",

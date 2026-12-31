@@ -328,7 +328,8 @@
     "jigsaw_stars_1000": "Señor de los planetas",
     "jigsaw_stars_1500": "Más brillante que el sol",
     "jigsaw_stars_3000": "Rey de las estrellas",
-    "daily_2026-12": "Reina del Arcoíris"
+    "daily_2026-12": "Reina del Arcoíris",
+    "daily_2027-01": "Gran detective"
   },
   "challengeConditions": {
     "stageN": "Supera la fase {{n}}",
@@ -381,6 +382,7 @@
     "scholar": "Erudito de las palabras",
     "jigsaw": "Pieza de puzle",
     "crownquest": "Crown Quest",
-    "rainbowqueen": "Reina del Arcoíris"
+    "rainbowqueen": "Reina del Arcoíris",
+    "detective": "Gran detective"
   }
 }

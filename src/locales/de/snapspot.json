@@ -53,6 +53,13 @@
       "puzzlePower": "Rätselkraft +1",
       "nextStage": "Nächste Stufe"
     },
+    "daily": {
+      "progress": "Heute {{done}} von {{total}} Bildern geschafft",
+      "nextPicture": "Nächstes Bild",
+      "toCalendar": "Zum Kalender",
+      "monthDone": "Monat geschafft!",
+      "puzzlePower": "⚡ Rätselkraft +{{pp}}"
+    },
     "over": {
       "title": "Game Over",
       "body": "Du hast keine Herzen mehr.",

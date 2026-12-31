@@ -286,7 +286,8 @@
     "jigsaw_stars_1000": "Senhor dos Planetas",
     "jigsaw_stars_1500": "Mais Brilhante que o Sol",
     "jigsaw_stars_3000": "Rei das Estrelas",
-    "daily_2026-12": "Rainha do Arco-Íris"
+    "daily_2026-12": "Rainha do Arco-Íris",
+    "daily_2027-01": "Grande Detetive"
   },
   "challengeConditions": {
     "stageN": "Conclua a fase {{n}}",
@@ -339,6 +340,7 @@
     "scholar": "Mestre das palavras",
     "jigsaw": "Peça de quebra-cabeça",
     "crownquest": "Crown Quest",
-    "rainbowqueen": "Rainha do Arco-Íris"
+    "rainbowqueen": "Rainha do Arco-Íris",
+    "detective": "Grande Detetive"
   }
 }

@@ -52,6 +52,13 @@
       "puzzlePower": "퍼즐력 +1",
       "nextStage": "다음 스테이지"
     },
+    "daily": {
+      "progress": "오늘의 그림 {{done}} / {{total}} 완료",
+      "nextPicture": "다음 그림",
+      "toCalendar": "달력으로",
+      "monthDone": "한 달 완성!",
+      "puzzlePower": "⚡ 퍼즐력 +{{pp}}"
+    },
     "over": {
       "title": "게임 오버",
       "body": "하트를 모두 소진했습니다.",

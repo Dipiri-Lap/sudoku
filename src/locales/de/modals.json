@@ -293,7 +293,8 @@
     "jigsaw_stars_1000": "Herr der Planeten",
     "jigsaw_stars_1500": "Heller als die Sonne",
     "jigsaw_stars_3000": "Sternenkönig",
-    "daily_2026-12": "Regenbogenkönigin"
+    "daily_2026-12": "Regenbogenkönigin",
+    "daily_2027-01": "Meisterdetektiv"
   },
   "frameNames": {
     "yellow": "Gelb",
@@ -338,6 +339,7 @@
     "scholar": "Wortgelehrter",
     "jigsaw": "Puzzleteil",
     "crownquest": "Crown Quest",
-    "rainbowqueen": "Regenbogenkönigin"
+    "rainbowqueen": "Regenbogenkönigin",
+    "detective": "Meisterdetektiv"
   }
 }

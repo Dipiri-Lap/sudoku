@@ -54,6 +54,13 @@
       "puzzlePower": "Puissance puzzle +1",
       "nextStage": "Niveau suivant"
     },
+    "daily": {
+      "progress": "Images du jour : {{done}} sur {{total}}",
+      "nextPicture": "Image suivante",
+      "toCalendar": "Calendrier",
+      "monthDone": "Mois terminé !",
+      "puzzlePower": "⚡ Puissance puzzle +{{pp}}"
+    },
     "over": {
       "title": "Partie terminée",
       "body": "Vous n'avez plus de cœurs.",

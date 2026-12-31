@@ -54,5 +54,23 @@
       "frame": "rainbowqueen",
       "crown": "49"
     }
+  },
+  {
+    "id": "daily_2027-01",
+    "type": "STAGE",
+    "game": "daily",
+    "title": "🕵️ 명탐정",
+    "condition": "2027년 1월 오늘의 퍼즐 전부 클리어",
+    "progressConfig": {
+      "source": "daily_month",
+      "target": 31,
+      "month": "2027-01"
+    },
+    "reward": {
+      "puzzle_power": 0,
+      "coin": 1000,
+      "avatar": "46",
+      "frame": "detective"
+    }
   }
 ]

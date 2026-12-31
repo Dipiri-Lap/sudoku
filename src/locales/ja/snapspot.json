@@ -52,6 +52,13 @@
       "puzzlePower": "パズル力 +1",
       "nextStage": "次のステージ"
     },
+    "daily": {
+      "progress": "今日の絵 {{done}} / {{total}} クリア",
+      "nextPicture": "次の絵へ",
+      "toCalendar": "カレンダーへ",
+      "monthDone": "1か月コンプリート！",
+      "puzzlePower": "⚡ パズル力 +{{pp}}"
+    },
     "over": {
       "title": "ゲームオーバー",
       "body": "ハートがなくなりました。",

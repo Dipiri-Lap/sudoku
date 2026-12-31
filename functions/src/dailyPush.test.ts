@@ -64,7 +64,7 @@ describe('아침 알림', () => {
     expect(buildMorningMessage(cleared, '2026-11-28')?.body).toBe('11월 전체 클리어 보상(단어 박사)까지 3문제 남았어요');
   });
   it('보상이 없는 달에는 보상 문구를 쓰지 않는다', () => {
-    expect(monthProgress(['2026-12-01'], '2026-12-28')).toBeNull();
+    expect(monthProgress(['2027-02-01'], '2027-02-27')).toBeNull();
   });
 });
 
@@ -155,7 +155,8 @@ describe('언어별 문구', () => {
     expect(isDailyOpenFor('ko', '2026-11-16')).toBe(true);
     expect(isDailyOpenFor('en', '2026-10-16')).toBe(true);
     expect(isDailyOpenFor('en', '2026-11-16')).toBe(false);
-    expect(isDailyOpenFor('ja', '2027-01-01')).toBe(false);
+    expect(isDailyOpenFor('ja', '2027-01-01')).toBe(true);
+    expect(isDailyOpenFor('ja', '2027-02-01')).toBe(false);
     expect(buildMorningMessage([], '2026-11-16', 'en')).toBeNull();
     expect(buildMorningMessage([], '2026-11-16', 'ko')).not.toBeNull();
     expect(buildEveningMessage(['2026-11-15'], '2026-11-16', 'ja')).toBeNull();

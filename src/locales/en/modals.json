@@ -327,7 +327,8 @@
     "jigsaw_stars_1000": "Lord of Planets",
     "jigsaw_stars_1500": "Brighter Than the Sun",
     "jigsaw_stars_3000": "King of Stars",
-    "daily_2026-12": "Rainbow Queen"
+    "daily_2026-12": "Rainbow Queen",
+    "daily_2027-01": "Master Detective"
   },
   "challengeConditions": {
     "stageN": "Clear Stage {{n}}",
@@ -380,6 +381,7 @@
     "scholar": "Word Scholar",
     "jigsaw": "Puzzle Piece",
     "crownquest": "Crown Quest",
-    "rainbowqueen": "Rainbow Queen"
+    "rainbowqueen": "Rainbow Queen",
+    "detective": "Master Detective"
   }
 }

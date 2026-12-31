@@ -13,6 +13,10 @@ import { useSnapSpotProgress } from '../../../context/SnapSpotProgressContext';
 import { auth, logEvent } from '../../../firebase';
 import '../styles/SnapSpotGame.css';
 import { showNextAd } from '../../../utils/nextAdBreak';
+import { useDailyPuzzle, DAILY_REWARD_COIN, DAILY_REWARD_PUZZLE_POWER } from '../../../context/DailyPuzzleContext';
+import DailyPushPrompt from '../../daily/components/DailyPushPrompt';
+import { challengeTitle } from '../../../common/utils/localizedData';
+import { frameClass, frameStyle } from '../../../common/data/avatarFrames';
 
 export type SnapSpotMode = 'normal' | 'time-attack' | 'stage' | 'arcade';
 
@@ -81,19 +85,41 @@ const PARTICLE_DIRS = [
   [-38,  42], [38,  42], [  0, -58], [ 0,  50],
 ];
 
-interface Props {
-  mode: SnapSpotMode;
+// 오늘의 퍼즐: 하루치 그림 중 몇 장을 풀었는지 { 날짜: 푼 장수 }. 중간에 나가도 이어서 풀고, 하루를 다 풀면 지운다.
+const LS_DAILY_PROGRESS = 'daily_snapspot_progress';
+
+function loadDailyProgress(): Record<string, number> {
+  try {
+    return JSON.parse(localStorage.getItem(LS_DAILY_PROGRESS) ?? '{}') ?? {};
+  } catch {
+    return {};
+  }
 }
 
-const SnapSpotGame: React.FC<Props> = ({ mode }) => {
+function saveDailyProgress(date: string, solved: number | null) {
+  const all = loadDailyProgress();
+  if (solved === null) delete all[date];
+  else all[date] = solved;
+  localStorage.setItem(LS_DAILY_PROGRESS, JSON.stringify(all));
+}
+
+interface Props {
+  mode: SnapSpotMode;
+  /** 오늘의 퍼즐 모드(mode="stage" 와 함께). stages 를 순서대로 모두 풀면 그날 클리어. 스테이지 진행도·일반 보상은 건드리지 않는다 */
+  daily?: { date: string; stages: number[] };
+}
+
+const SnapSpotGame: React.FC<Props> = ({ mode, daily }) => {
   const navigate = useNavigate();
   const { t } = useTranslation('snapspot');
   const { t: tc } = useTranslation('common');
+  const { t: td } = useTranslation('daily');
+  const { clearDaily, monthReward, clearMonthReward } = useDailyPuzzle();
 
   // 게임 진입을 한 번만 기록한다(스테이지가 넘어갈 때마다 세면 게임별 비교가 망가진다).
   useEffect(() => {
-    logEvent('game_play', { game: 'snapspot', mode });
-  }, [mode]);
+    logEvent('game_play', { game: 'snapspot', mode: daily ? 'daily' : mode });
+  }, [mode, daily?.date]);
 
   const [searchParams] = useSearchParams();
   const { addCoins, spendCoins, coins } = useCoins();
@@ -129,6 +155,7 @@ const SnapSpotGame: React.FC<Props> = ({ mode }) => {
   const [isGameOver, setIsGameOver] = useState(false);
   const [heartShake, setHeartShake] = useState(false);
   const [stageId, setStageId] = useState(() => {
+    if (daily) return daily.stages[loadDailyProgress()[daily.date] ?? 0] ?? daily.stages[0];
     if (mode === 'stage') {
       if (IS_DEV) {
         const devStage = parseInt(searchParams.get('stage') ?? '', 10);
@@ -139,6 +166,11 @@ const SnapSpotGame: React.FC<Props> = ({ mode }) => {
     if (mode === 'arcade') return arcadeQueue.current.pop()!;
     return 1;
   });
+  // 오늘의 퍼즐: 지금 몇 번째 그림인지(0부터)와 마지막 그림인지
+  const dailyIdx = daily ? daily.stages.indexOf(stageId) : -1;
+  const isLastDaily = !!daily && dailyIdx === daily.stages.length - 1;
+  const nextStageId = daily ? daily.stages[dailyIdx + 1] : stageId + 1;
+  const exitPath = daily ? '/daily' : '/snapspot';
   const [hintIdx, setHintIdx] = useState<number | null>(null);
   const [curtainOpen, setCurtainOpen] = useState(false);
   const [imgsLoaded, setImgsLoaded] = useState({ orig: false, mod: false });
@@ -274,8 +306,8 @@ const SnapSpotGame: React.FC<Props> = ({ mode }) => {
       setFound(new Array(data.differences.length).fill(false));
       // 스테이지 모드만 프리페치
       if (mode === 'stage') {
-        const nextId = stageId + 1;
-        if (!prefetchCache.current[nextId]) {
+        const nextId = nextStageId;
+        if (nextId !== undefined && !prefetchCache.current[nextId]) {
           fetch(`${CDN_BASE}/${nextId}.json`)
             .then(r => r.json())
             .then((nextData: LevelData) => {
@@ -309,7 +341,7 @@ const SnapSpotGame: React.FC<Props> = ({ mode }) => {
     }
     if (!hasAwardedCoins.current) {
       hasAwardedCoins.current = true;
-      logEvent('stage_clear', { game: 'snapspot', mode, stage: stageId });
+      logEvent('stage_clear', { game: 'snapspot', mode: daily ? 'daily' : mode, stage: stageId });
       confetti({ particleCount: 90, angle: 60,  spread: 60, origin: { x: 0, y: 0.6 }, colors: ['#fbbf24','#22c55e','#6366f1','#f472b6','#fb923c'] });
       confetti({ particleCount: 90, angle: 120, spread: 60, origin: { x: 1, y: 0.6 }, colors: ['#fbbf24','#22c55e','#6366f1','#f472b6','#fb923c'] });
       if (clearSfxRef.current) { clearSfxRef.current.currentTime = 0; clearSfxRef.current.volume = 0.8 * sfxVolumeRef.current; clearSfxRef.current.play().catch(() => {}); }
@@ -335,6 +367,19 @@ const SnapSpotGame: React.FC<Props> = ({ mode }) => {
         return;
       }
 
+      // 오늘의 퍼즐은 보상 체계가 따로다(마지막 그림까지 풀면 코인 100 + 퍼즐력 10). 다시 풀어도 한 번만 지급된다.
+      if (daily) {
+        bgmRef.current?.pause();
+        if (isLastDaily) {
+          saveDailyProgress(daily.date, null);
+          clearMonthReward();
+          clearDaily(daily.date);
+        } else {
+          saveDailyProgress(daily.date, dailyIdx + 1);
+        }
+        return;
+      }
+
       addCoins(10);
       if (mode === 'stage') { bgmRef.current?.pause(); saveProgress(stageId); }
       if (auth.currentUser) {
@@ -343,7 +388,7 @@ const SnapSpotGame: React.FC<Props> = ({ mode }) => {
         });
       }
     }
-  }, [isWinner, addCoins, mode, stageId, saveProgress]);
+  }, [isWinner, addCoins, mode, stageId, saveProgress, daily, dailyIdx, isLastDaily, clearDaily, clearMonthReward]);
 
   const clampPan = useCallback((x: number, y: number, z: number) => {
     if (z <= 1 || !wrapRef.current) return { x: 0, y: 0 };
@@ -678,9 +723,10 @@ const SnapSpotGame: React.FC<Props> = ({ mode }) => {
   const handleNextStage = useCallback(() => {
     playBtnSfx();
     bgmRef.current?.play().catch(() => {});
-    if (IS_DEV) { setStageId(s => s + 1); return; }
-    showNextAd('stage-clear', () => setStageId(s => s + 1));
-  }, [playBtnSfx]);
+    if (nextStageId === undefined) return;
+    if (IS_DEV) { setStageId(nextStageId); return; }
+    showNextAd('stage-clear', () => setStageId(nextStageId));
+  }, [playBtnSfx, nextStageId]);
 
   const handleRestart = useCallback(() => {
     playBtnSfx();
@@ -715,9 +761,9 @@ const SnapSpotGame: React.FC<Props> = ({ mode }) => {
   return (
     <>
     <Helmet>
-      <title>{t('game.seoTitle')}</title>
-      <meta name="description" content={t('game.seoDescription')} />
-      <link rel="canonical" href={`https://puzzles.tmhub.co.kr${localeHref('/snapspot')}`} />
+      <title>{daily ? td('seo.title') : t('game.seoTitle')}</title>
+      <meta name="description" content={daily ? td('seo.description') : t('game.seoDescription')} />
+      <link rel="canonical" href={`https://puzzles.tmhub.co.kr${localeHref(exitPath)}`} />
       <script type="application/ld+json">{JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -739,13 +785,13 @@ const SnapSpotGame: React.FC<Props> = ({ mode }) => {
       <div className="snapspot-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <button
-            onClick={() => { playBtnSfx(); navigate('/snapspot'); }}
+            onClick={() => { playBtnSfx(); navigate(exitPath); }}
             style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: '4px', color: 'inherit' }}
           >
             <ChevronLeft size={22} />
           </button>
           <h2 className="snapspot-title">
-            {mode === 'time-attack' ? 'TIME ATTACK' : mode === 'stage' ? `STAGE ${stageId}` : 'NORMAL'}
+            {daily ? `DAILY ${dailyIdx + 1}/${daily.stages.length}` : mode === 'time-attack' ? 'TIME ATTACK' : mode === 'stage' ? `STAGE ${stageId}` : 'NORMAL'}
           </h2>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
@@ -959,7 +1005,65 @@ const SnapSpotGame: React.FC<Props> = ({ mode }) => {
         </div>
       )}
 
-      {isWinner && mode !== 'arcade' && (
+      {isWinner && daily && (
+        <div className="snapspot-win-overlay" style={{ overflowY: 'auto', padding: '1rem' }}>
+          <div className="snapspot-win-card" style={{ width: '100%', maxWidth: 360, boxSizing: 'border-box', padding: '1.6rem 1.3rem', margin: 'auto' }}>
+            <div className="snapspot-win-emoji">🎉</div>
+            <h2 style={{ fontSize: '1.5rem' }}>{isLastDaily ? td('today.done') : t('game.win.title')}</h2>
+            <p>{t('game.daily.progress', { done: dailyIdx + 1, total: daily.stages.length })}</p>
+            {isLastDaily && (
+              <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', flexWrap: 'wrap', margin: '0.9rem 0 0' }}>
+                <div style={{ background: '#fefce8', border: '1px solid #eab308', borderRadius: '20px', padding: '0.4rem 0.9rem', fontWeight: 700, color: '#92400e', fontSize: '0.95rem' }}>
+                  🪙 +{DAILY_REWARD_COIN}
+                </div>
+                <div style={{ background: '#eef2ff', border: '1px solid #6366f1', borderRadius: '20px', padding: '0.4rem 0.9rem', fontWeight: 700, color: '#4338ca', fontSize: '0.95rem' }}>
+                  {t('game.daily.puzzlePower', { pp: DAILY_REWARD_PUZZLE_POWER })}
+                </div>
+              </div>
+            )}
+            {/* 이 클리어로 한 달을 채웠다면 월간 보상(칭호·아바타·테두리)을 보여 준다 */}
+            {isLastDaily && monthReward && (
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '1rem', padding: '0.9rem', borderRadius: 16, background: '#fffbeb', border: '1px solid #fcd34d' }}>
+                <div style={{ fontWeight: 800, color: '#b45309', fontSize: '0.85rem' }}>{t('game.daily.monthDone')}</div>
+                <div style={{ fontWeight: 800, color: '#1e293b', fontSize: '1.1rem', marginTop: 2 }}>{td('reward.titleChip', { title: challengeTitle(monthReward) })}</div>
+                {monthReward.reward.avatar && (
+                  <div
+                    className={frameClass(monthReward.reward.frame)}
+                    style={{
+                      width: 84, height: 84, borderRadius: 18, overflow: 'hidden', boxSizing: 'border-box', margin: '1rem 0 0.9rem',
+                      ...(monthReward.reward.frame ? frameStyle(monthReward.reward.frame, 4, '#cbd5e1', undefined, 18) : {}),
+                    }}
+                  >
+                    <img src={`/assets/profiles/${monthReward.reward.avatar}.png`} alt={td('reward.exclusiveAvatar')} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                  </div>
+                )}
+                <div style={{ fontWeight: 700, color: '#475569', fontSize: '0.8rem' }}>
+                  🪙 {monthReward.reward.coin}{monthReward.reward.avatar ? td('reward.plusAvatar') : ''}{monthReward.reward.frame ? td('reward.plusFrame') : ''}
+                </div>
+              </div>
+            )}
+            {isLastDaily && <div style={{ marginTop: '1rem' }}><DailyPushPrompt /></div>}
+            <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.2rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+              {!isLastDaily && (
+                <button
+                  onClick={handleNextStage}
+                  style={{ padding: '0.6rem 1.4rem', borderRadius: '10px', border: 'none', background: '#22c55e', color: '#fff', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer' }}
+                >
+                  {t('game.daily.nextPicture')}
+                </button>
+              )}
+              <button
+                onClick={() => { playBtnSfx(); navigate(exitPath); }}
+                style={{ padding: '0.6rem 1.4rem', borderRadius: '10px', border: isLastDaily ? 'none' : '1.5px solid #d1d5db', background: isLastDaily ? '#6366f1' : 'transparent', color: isLastDaily ? '#fff' : '#374151', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer' }}
+              >
+                {t('game.daily.toCalendar')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isWinner && !daily && mode !== 'arcade' && (
         <div className="snapspot-win-overlay">
           <div className="snapspot-win-card">
             <div className="snapspot-win-emoji">🎉</div>
@@ -1023,10 +1127,10 @@ const SnapSpotGame: React.FC<Props> = ({ mode }) => {
                 {t('game.over.retry')}
               </button>
               <button
-                onClick={() => { playBtnSfx(); navigate('/snapspot'); }}
+                onClick={() => { playBtnSfx(); navigate(exitPath); }}
                 style={{ padding: '0.6rem 1.4rem', borderRadius: '10px', border: '1.5px solid #d1d5db', background: 'transparent', color: '#374151', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer' }}
               >
-                {t('game.modeSelect')}
+                {daily ? t('game.daily.toCalendar') : t('game.modeSelect')}
               </button>
             </div>
           </div>

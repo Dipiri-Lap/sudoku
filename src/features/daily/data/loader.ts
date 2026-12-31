@@ -42,7 +42,15 @@ export interface QueensDailyPuzzle {
     level: QueensDailyLevel;
 }
 
-export type DailyPuzzle = SudokuDailyPuzzle | WordSortDailyPuzzle | QueensDailyPuzzle;
+/** 틀린그림찾기 달(2027년 1월)의 문제. 하루에 그림 여러 장(stages 순서대로)을 모두 풀면 클리어다. 값은 스냅스팟 스테이지 번호. */
+export interface SnapspotDailyPuzzle {
+    date: string;
+    game: 'snapspot';
+    difficulty: 'Medium' | 'Hard';
+    stages: number[];
+}
+
+export type DailyPuzzle = SudokuDailyPuzzle | WordSortDailyPuzzle | QueensDailyPuzzle | SnapspotDailyPuzzle;
 
 /** 그 문제의 게임(game 필드가 없으면 스도쿠). */
 export const dailyGameOfPuzzle = (p: DailyPuzzle): string => p.game ?? 'sudoku';
@@ -50,6 +58,8 @@ export const dailyGameOfPuzzle = (p: DailyPuzzle): string => p.game ?? 'sudoku';
 export const isWordSortDaily = (p: DailyPuzzle | null | undefined): p is WordSortDailyPuzzle => p?.game === 'word-sort';
 
 export const isQueensDaily = (p: DailyPuzzle | null | undefined): p is QueensDailyPuzzle => p?.game === 'queens';
+
+export const isSnapspotDaily = (p: DailyPuzzle | null | undefined): p is SnapspotDailyPuzzle => p?.game === 'snapspot';
 
 /** 문제가 준비된 달 (캘린더의 이전/다음 달 이동 범위) */
 export const AVAILABLE_MONTHS = Object.keys(DAILY_MONTHS).sort();

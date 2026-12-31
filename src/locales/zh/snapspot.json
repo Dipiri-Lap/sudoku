@@ -52,6 +52,13 @@
       "puzzlePower": "解謎力 +1",
       "nextStage": "下一關"
     },
+    "daily": {
+      "progress": "今日圖片 {{done}} / {{total}} 完成",
+      "nextPicture": "下一張圖",
+      "toCalendar": "回到月曆",
+      "monthDone": "整月完成！",
+      "puzzlePower": "⚡ 解謎力 +{{pp}}"
+    },
     "over": {
       "title": "遊戲結束",
       "body": "愛心用完了。",

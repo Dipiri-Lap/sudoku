@@ -242,7 +242,8 @@
     "scholar": "Érudit des mots",
     "jigsaw": "Pièce de puzzle",
     "crownquest": "Crown Quest",
-    "rainbowqueen": "Reine Arc-en-ciel"
+    "rainbowqueen": "Reine Arc-en-ciel",
+    "detective": "Grand détective"
   },
   "challengeTitles": {
     "stage_001": "Novice du sudoku",
@@ -332,6 +333,7 @@
     "jigsaw_stars_1000": "Seigneur des planètes",
     "jigsaw_stars_1500": "Plus brillant que le soleil",
     "jigsaw_stars_3000": "Roi des étoiles",
-    "daily_2026-12": "Reine Arc-en-ciel"
+    "daily_2026-12": "Reine Arc-en-ciel",
+    "daily_2027-01": "Grand détective"
   }
 }

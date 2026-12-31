@@ -53,6 +53,13 @@
       "puzzlePower": "Puzzle Power +1",
       "nextStage": "Next Stage"
     },
+    "daily": {
+      "progress": "{{done}} of {{total}} pictures done today",
+      "nextPicture": "Next picture",
+      "toCalendar": "Calendar",
+      "monthDone": "Month complete!",
+      "puzzlePower": "⚡ Puzzle Power +{{pp}}"
+    },
     "over": {
       "title": "Game Over",
       "body": "You ran out of hearts.",

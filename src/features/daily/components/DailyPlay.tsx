@@ -5,7 +5,8 @@ import WordSortGame from '../../word-sort/components/WordSortGame';
 import { WordSortProvider } from '../../word-sort/context/WordSortContext';
 import { useDailyPuzzle } from '../../../context/DailyPuzzleContext';
 import QueensGame from '../../queens/components/QueensGame';
-import { getDailyPuzzle, isWordSortDaily, isQueensDaily, todayKey, type DailyPuzzle } from '../data/loader';
+import SnapSpotGame from '../../snapspot/components/SnapSpotGame';
+import { getDailyPuzzle, isWordSortDaily, isQueensDaily, isSnapspotDaily, todayKey, type DailyPuzzle } from '../data/loader';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { isDailyGameAvailable, isKo } from '../../../i18n/locale';
@@ -51,6 +52,14 @@ const DailyPlay: React.FC = () => {
                 <QueensGame key={date} daily={{ date, level: puzzle.level }} />
             </>
         );
+    }
+
+    if (isSnapspotDaily(puzzle)) {
+        if (!allowed) {
+            navigate('/daily', { replace: true });
+            return null;
+        }
+        return <SnapSpotGame key={date} mode="stage" daily={{ date, stages: puzzle.stages }} />;
     }
 
     if (isWordSortDaily(puzzle)) {

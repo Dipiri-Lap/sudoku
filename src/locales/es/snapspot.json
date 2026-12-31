@@ -54,6 +54,13 @@
       "puzzlePower": "Poder de puzles +1",
       "nextStage": "Siguiente fase"
     },
+    "daily": {
+      "progress": "Imágenes de hoy: {{done}} de {{total}}",
+      "nextPicture": "Siguiente imagen",
+      "toCalendar": "Al calendario",
+      "monthDone": "¡Mes completado!",
+      "puzzlePower": "⚡ Poder de puzles +{{pp}}"
+    },
     "over": {
       "title": "Fin de la partida",
       "body": "Te quedaste sin corazones.",
