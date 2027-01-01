@@ -11,11 +11,28 @@
  */
 let pendingFinish: (() => void) | null = null;
 
+/** 처음 온 사람이 바로 나가지 않도록, 기기마다 처음 몇 번은 전면 광고 없이 넘어간다(모든 게임 합산). */
+export const AD_FREE_BREAKS = 3;
+export const AD_FREE_KEY = 'next_ad_free_used';
+
+function takeAdFreeBreak(): boolean {
+    try {
+        const used = Number(localStorage.getItem(AD_FREE_KEY)) || 0;
+        if (used >= AD_FREE_BREAKS) return false;
+        localStorage.setItem(AD_FREE_KEY, String(used + 1));
+        return true;
+    } catch {
+        return false;
+    }
+}
+
 export function showNextAd(name: string, onDone: () => void) {
     if (import.meta.env.DEV || !window.adBreak) { onDone(); return; }
 
     // 이전 광고의 완료 콜백이 안 와서 멈춘 상태 — 기다리지 말고 바로 진행
     if (pendingFinish) { pendingFinish(); return; }
+
+    if (takeAdFreeBreak()) { onDone(); return; }
 
     let done = false;
     let adShown = false;

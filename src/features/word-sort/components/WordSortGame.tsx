@@ -344,6 +344,7 @@ const WordSortGame: React.FC<WordSortGameProps> = ({ daily }) => {
     useEffect(() => {
         if (state.isWinner && tutorialStep === null && !hasAwardedCoins.current) {
             hasAwardedCoins.current = true;
+            logEvent('stage_clear', { game: 'word_sort', level: state.level, ...(daily ? { mode: 'daily' } : {}) });
             // 오늘의 퍼즐은 보상 체계가 따로다(코인 100 + 퍼즐력 10, 한 달 완성 시 월간 보상).
             // 일반 클리어 보상과 레벨 진행도는 건드리지 않는다.
             if (daily) {

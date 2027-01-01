@@ -476,6 +476,7 @@ const CrossMathGame: React.FC = () => {
     // 한 판에 한 번만 지급한다. 워드스택과 같은 보상량.
     if (awardedRef.current === stage) return;
     awardedRef.current = stage;
+    logEvent('stage_clear', { game: 'crossum', mode: 'stage', level: stage });
     void addCoins(STAGE_CLEAR_COIN);
     navigator.vibrate?.([20, 40, 30]);
     // 클리어 연출 동안에는 배경음을 잠시 내린다. 다음 스테이지에서 이어서 재생된다.
