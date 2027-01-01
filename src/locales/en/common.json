@@ -19,6 +19,12 @@
     "expert": "Expert",
     "master": "Master"
   },
+  "adFree": {
+    "claim": "Get it free",
+    "claimDesc": "Ads are removed on your account, so you can use this once right away",
+    "used": "You already used the free help for this stage",
+    "nextIn": "Next in {{time}}"
+  },
   "app": {
     "initializing": "Loading..."
   },

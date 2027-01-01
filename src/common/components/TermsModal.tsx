@@ -71,6 +71,7 @@ const buildTermsContent = (t: TFunction<'modals'>): Record<TermsType, { title: s
                             <li>{t('terms.service.refund.i1')}</li>
                             <li>{t('terms.service.refund.i2')}</li>
                             <li>{t('terms.service.refund.i3')}</li>
+                            <li>{t('terms.service.refund.adFree')}</li>
                             <li><Trans t={t} i18nKey="terms.service.refund.i4" components={contactComponents} /></li>
                         </ol>
                     </Section>

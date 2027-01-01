@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation, Trans } from 'react-i18next';
 import { isKo, currentLang, isGameAvailable, isDailyAvailable, localeHref, localeAbsoluteUrl, paidCoinsEnabled } from '../../i18n/locale';
+import i18n from '../../i18n';
 import LanguageSwitcher from './LanguageSwitcher';
 import { Play, Download, LogIn, LogOut, Share2, ShoppingBag, BookOpen } from 'lucide-react';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -17,6 +18,7 @@ import CoinDisplay from './CoinDisplay';
 import CoinShopModal from './CoinShopModal';
 import ProfileModal, { getAvatarUrl } from './ProfileModal';
 import TermsModal, { type TermsType } from './TermsModal';
+import { takeAdFreeDone, takeSettledOutcome } from '../../utils/payments';
 import { db } from '../../firebase';
 import { doc, writeBatch, collection, getDocs, query, where, limit } from 'firebase/firestore';
 import { CHALLENGE_MAP, ALL_CHALLENGES } from '../../data/challenges';
@@ -197,6 +199,17 @@ const LandingPage: React.FC = () => {
         setToast(message);
         setTimeout(() => setToast(null), 3000);
     };
+
+    // 모바일 결제창에서 돌아왔거나 늦게 확인된 결제의 결과를 알려 준다(지급은 UserInitContext 에서 끝났다)
+    useEffect(() => {
+        if (takeAdFreeDone()) { showToast(i18n.t('modals:coinShop.adFree.done')); return; }
+        const outcome = takeSettledOutcome();
+        if (!outcome) return;
+        if (outcome.status === 'cancelled') showToast(outcome.message || i18n.t('modals:coinShop.toast.paymentCancelled'));
+        else if (outcome.status === 'unverified') showToast(i18n.t('modals:coinShop.toast.verifyLater'));
+        else if (outcome.result.adFree) showToast(i18n.t('modals:coinShop.adFree.done'));
+        else showToast(i18n.t('modals:coinShop.toast.granted', { coins: outcome.result.coins.toLocaleString() }));
+    }, []);
 
     const handleLoginSuccess = () => {
         setShowLoginModal(false);
@@ -847,6 +860,11 @@ const LandingPage: React.FC = () => {
                 <CoinShopModal
                     onClose={() => setShowCoinShop(false)}
                     showToast={showToast}
+                    onRequireLogin={() => {
+                        setShowCoinShop(false);
+                        showToast(i18n.t('modals:coinShop.adFree.loginNeeded'));
+                        setShowLoginModal(true);
+                    }}
                 />
             )}
 

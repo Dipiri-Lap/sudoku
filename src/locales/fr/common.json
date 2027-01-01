@@ -35,6 +35,12 @@
     "expert": "Expert",
     "master": "Maître"
   },
+  "adFree": {
+    "claim": "Utiliser gratuitement",
+    "claimDesc": "Ton compte est sans publicité : tu peux l’utiliser une fois tout de suite",
+    "used": "L’aide gratuite de ce niveau a déjà été utilisée",
+    "nextIn": "Disponible dans {{time}}"
+  },
   "app": {
     "initializing": "Chargement..."
   },

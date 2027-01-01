@@ -23,6 +23,8 @@ const IGNORE_PREFIXES = {
         'terms.service.refund',
         'terms.privacy.outsourcing.portone',
         'coinShop.starterDiscount',
+        'coinShop.adFree',
+        'coinShop.toast.verifyLater',
         'coinShop.toast.paymentCancelled',
     ],
 };

@@ -1,3 +1,5 @@
+import { isAdFree } from '../../../utils/adFree';
+import i18n from '../../../i18n';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -1254,7 +1256,9 @@ const CrossMathGame: React.FC = () => {
             {hintPrompt === 'ad' && (
               <>
                 <h3>코인 부족</h3>
-                <p>광고를 시청하고 코인 {HINT_COST}개를 획득해 바로 사용하시겠습니까?</p>
+                <p>{isAdFree()
+                  ? i18n.t('common:adFree.claimDesc')
+                  : `광고를 시청하고 코인 ${HINT_COST}개를 획득해 바로 사용하시겠습니까?`}</p>
                 <p className="cm-modal-sub">보유 코인 {coins}개 · 필요 {HINT_COST}개</p>
                 <div className="cm-modal-btns">
                   <button className="cm-btn-secondary" onClick={() => setHintPrompt(null)} disabled={adWatching}>
@@ -1269,7 +1273,7 @@ const CrossMathGame: React.FC = () => {
                         : handleWatchAd(() => { setAdHintCredit(true); setHintMode(true); })
                     }
                   >
-                    {adWatching ? '로딩…' : '광고 시청'}
+                    {adWatching ? '로딩…' : isAdFree() ? i18n.t('common:adFree.claim') : '광고 시청'}
                   </button>
                 </div>
               </>
@@ -1278,7 +1282,7 @@ const CrossMathGame: React.FC = () => {
             {hintPrompt === 'insufficient' && (
               <>
                 <h3>코인이 부족해요</h3>
-                <p>이번 판에서는 광고를 이미 시청했습니다.</p>
+                <p>{isAdFree() ? i18n.t('common:adFree.used') : '이번 판에서는 광고를 이미 시청했습니다.'}</p>
                 <p className="cm-modal-sub">보유 코인 {coins}개 · 필요 {HINT_COST}개</p>
                 <div className="cm-modal-btns">
                   <button className="cm-btn-primary" onClick={() => setHintPrompt(null)}>확인</button>

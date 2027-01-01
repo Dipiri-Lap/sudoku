@@ -1,3 +1,5 @@
+import { isAdFree } from '../../../utils/adFree';
+import appI18n from '../../../i18n';
 import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { logEvent } from '../../../firebase';
@@ -1129,11 +1131,13 @@ const WordSortGame: React.FC<WordSortGameProps> = ({ daily }) => {
                         background: '#3a3c5a', borderRadius: '16px', padding: '1.5rem',
                         textAlign: 'center', width: '250px', boxShadow: '0 8px 32px rgba(0,0,0,0.5)'
                     }}>
-                        <div style={{ fontSize: '1.8rem', marginBottom: '0.4rem' }}>📺</div>
+                        <div style={{ fontSize: '1.8rem', marginBottom: '0.4rem' }}>{isAdFree() ? '🎁' : '📺'}</div>
                         <div style={{ fontWeight: '700', fontSize: '1rem', marginBottom: '0.4rem' }}>코인 부족</div>
                         <div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.65)', marginBottom: '0.75rem', lineHeight: 1.5 }}>
                             코인이 부족합니다.<br />
-                            광고를 시청하고 🪙 50 코인을 획득하여 바로 사용하시겠습니까?
+                            {isAdFree()
+                                ? appI18n.t('common:adFree.claimDesc')
+                                : '광고를 시청하고 🪙 50 코인을 획득하여 바로 사용하시겠습니까?'}
                         </div>
                         <div style={{ display: 'flex', gap: '8px', justifyContent: 'center' }}>
                             <button
@@ -1145,7 +1149,7 @@ const WordSortGame: React.FC<WordSortGameProps> = ({ daily }) => {
                                 disabled={adWatching}
                                 style={{ padding: '0.45rem 1.1rem', borderRadius: '8px', border: 'none', background: 'linear-gradient(135deg, #4ade80, #22c55e)', color: 'white', fontWeight: '700', cursor: adWatching ? 'not-allowed' : 'pointer', fontSize: '0.9rem' }}
                             >
-                                {adWatching ? '로딩...' : '광고 시청'}
+                                {adWatching ? '로딩...' : isAdFree() ? appI18n.t('common:adFree.claim') : '광고 시청'}
                             </button>
                         </div>
                     </div>

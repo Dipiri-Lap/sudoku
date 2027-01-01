@@ -1,3 +1,4 @@
+import { isAdFree } from '../../../utils/adFree';
 import React, { useState, useCallback } from 'react';
 import { useGame } from '../context/SudokuContext';
 import { useCoins } from '../../../context/CoinContext';
@@ -109,8 +110,8 @@ const Controls: React.FC = () => {
                             {hintPrompt === 'confirm'
                                 ? t('controls.hintDescConfirm')
                                 : hintPrompt === 'ad'
-                                    ? t('controls.hintDescAd')
-                                    : t('controls.hintDescUsed')}
+                                    ? (isAdFree() ? i18n.t('common:adFree.claimDesc') : t('controls.hintDescAd'))
+                                    : (isAdFree() ? i18n.t('common:adFree.used') : t('controls.hintDescUsed'))}
                         </p>
                     </div>
                     {/* Body */}
@@ -144,7 +145,7 @@ const Controls: React.FC = () => {
                                     disabled={adWatching}
                                     onClick={() => (pendingShowAd ? pendingShowAd() : handleWatchAd())}
                                 >
-                                    {adWatching ? t('controls.loading') : t('controls.watchAd')}
+                                    {adWatching ? t('controls.loading') : isAdFree() ? i18n.t('common:adFree.claim') : t('controls.watchAd')}
                                 </button>
                             </>
                         )}

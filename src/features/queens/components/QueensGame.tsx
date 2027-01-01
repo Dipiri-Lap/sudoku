@@ -1,3 +1,4 @@
+import { isAdFree } from '../../../utils/adFree';
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { X as XIcon, ChevronLeft, RotateCcw, Pencil, Volume2, VolumeX, Home, Play } from 'lucide-react';
@@ -1008,12 +1009,14 @@ const QueensGame: React.FC<QueensGameProps> = ({ daily }) => {
             <div className="queens-ad-desc">
               {pendingShowAd
                 ? t('ad.readyDesc')
-                : <Trans t={t} i18nKey="ad.noCoinsDesc" values={{ coins }} />
+                : isAdFree()
+                  ? i18n.t('common:adFree.claimDesc')
+                  : <Trans t={t} i18nKey="ad.noCoinsDesc" values={{ coins }} />
               }
             </div>
             {pendingShowAd
               ? <button className="queens-ad-btn-primary" onClick={() => { pendingShowAd(); setPendingShowAd(null); }}>{t('ad.start')}</button>
-              : <button className="queens-ad-btn-primary" onClick={handleWatchAd}>{adWatching ? t('ad.loading') : t('ad.watch')}</button>
+              : <button className="queens-ad-btn-primary" onClick={handleWatchAd}>{adWatching ? t('ad.loading') : isAdFree() ? i18n.t('common:adFree.claim') : t('ad.watch')}</button>
             }
             <button className="queens-ad-btn-secondary" onClick={() => { setShowAdModal(false); setPendingShowAd(null); }}>{t('ad.cancel')}</button>
           </div>

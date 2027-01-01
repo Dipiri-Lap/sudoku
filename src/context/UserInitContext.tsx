@@ -3,6 +3,8 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
 import { auth, db, functions, signInAnonymously, setAnalyticsUserId } from '../firebase';
+import { syncAdFree } from '../utils/adFree';
+import { settlePendingPurchase } from '../utils/payments';
 
 /**
  * 퍼즐력은 판을 깰 때 +1 씩 더해지지만 로그인 상태에서만 더해진다.
@@ -38,6 +40,7 @@ export const UserInitProvider: React.FC<{ children: React.ReactNode }> = ({ chil
                 signInAnonymously(auth).catch(console.error);
                 return;
             }
+            void syncAdFree(user);
             if (syncedRef.current) return;
             syncedRef.current = true;
 
@@ -76,6 +79,9 @@ export const UserInitProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             } catch (e) {
                 console.error('UserInitProvider error:', e);
             } finally {
+                // 모바일 결제창에서 돌아온 결제를 여기서 마무리한다. CoinContext 가 뜨기 전에 끝내야
+                // 서버가 준 코인을 잔액 동기화가 그대로 읽어 가고, 두 번 더해지지 않는다.
+                await settlePendingPurchase();
                 setIsInitialized(true);
             }
 

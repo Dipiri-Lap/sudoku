@@ -19,6 +19,12 @@
     "expert": "전문가",
     "master": "마스터"
   },
+  "adFree": {
+    "claim": "무료로 받기",
+    "claimDesc": "광고 제거 이용 중이라 광고 없이 바로 한 번 쓸 수 있어요",
+    "used": "이번 판 무료 도움은 이미 썼어요",
+    "nextIn": "다음 수령까지 {{time}}"
+  },
   "app": {
     "initializing": "데이터 초기화 중..."
   },

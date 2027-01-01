@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useRef, useCallb
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, updateDoc, setDoc, increment } from 'firebase/firestore';
 import { auth, db } from '../firebase';
+import { PAID_COINS_CHANGED } from '../services/authService';
 
 // 레거시(단일 잔액) 키 - 마이그레이션 소스로만 사용
 const LEGACY_LS_KEY = 'puzzle_coins';
@@ -49,13 +50,38 @@ export const CoinProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const coins = freeCoins + paidCoins;
 
     const [pendingReward, setPendingReward] = useState<number | null>(null);
-    const syncedRef = useRef(false);
+    /** 마지막으로 맞춘 계정. 계정이 바뀌면 다시 맞춘다 */
+    const syncedUidRef = useRef<string | null>(null);
+
+    // 유료 코인은 서버 값이 기준이다. 본인도 늘릴 수 없게 보안 규칙으로 막혀 있어서
+    // 기기에 저장된 값을 서버에 올리지 않고, 항상 서버 값으로 덮어쓴다.
+    const applyCloudPaid = useCallback((amount: number) => {
+        localStorage.setItem(PAID_LS_KEY, String(amount));
+        setPaidCoins(amount);
+    }, []);
+
+    const refreshPaidCoins = useCallback(async () => {
+        const user = auth.currentUser;
+        if (!user) return;
+        try {
+            const snap = await getDoc(doc(db, 'users', user.uid));
+            applyCloudPaid(snap.data()?.paidCoins ?? 0);
+        } catch (e) {
+            console.error('유료 코인 확인 실패:', e);
+        }
+    }, [applyCloudPaid]);
+
+    useEffect(() => {
+        const onChanged = () => void refreshPaidCoins();
+        window.addEventListener(PAID_COINS_CHANGED, onChanged);
+        return () => window.removeEventListener(PAID_COINS_CHANGED, onChanged);
+    }, [refreshPaidCoins]);
 
     // Sync with Firestore on auth state change
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, async (user) => {
-            if (!user || syncedRef.current) return;
-            syncedRef.current = true;
+            if (!user || syncedUidRef.current === user.uid) return;
+            syncedUidRef.current = user.uid;
 
             try {
                 const userRef = doc(db, 'users', user.uid);
@@ -71,28 +97,25 @@ export const CoinProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 const cloudPaid = cloudData?.paidCoins ?? 0;
 
                 const localFree = readInt(FREE_LS_KEY);
-                const localPaid = readInt(PAID_LS_KEY);
                 const mergedFree = Math.max(localFree, cloudFree);
-                const mergedPaid = Math.max(localPaid, cloudPaid);
 
-                if (mergedFree !== localFree || mergedPaid !== localPaid) {
+                if (mergedFree !== localFree) {
                     localStorage.setItem(FREE_LS_KEY, String(mergedFree));
-                    localStorage.setItem(PAID_LS_KEY, String(mergedPaid));
                     setFreeCoins(mergedFree);
-                    setPaidCoins(mergedPaid);
                 }
+                if (cloudPaid !== readInt(PAID_LS_KEY)) applyCloudPaid(cloudPaid);
 
                 // 마이그레이션/병합 결과를 Firestore에도 반영해서
                 // 관리자 페이지 등 서버 측에서 봐도 정확한 값이 보이도록 한다.
-                if (mergedFree !== cloudFree || mergedPaid !== cloudPaid) {
-                    await setDoc(userRef, { freeCoins: mergedFree, paidCoins: mergedPaid }, { merge: true });
+                if (mergedFree !== cloudFree) {
+                    await setDoc(userRef, { freeCoins: mergedFree }, { merge: true });
                 }
             } catch (e) {
                 console.error('CoinContext sync error:', e);
             }
         });
         return unsubscribe;
-    }, []);
+    }, [applyCloudPaid]);
 
     // 무료 코인 지급 (광고 시청, 게임 보상, 챌린지 보상 등)
     const addCoins = useCallback(async (amount: number) => {
@@ -134,11 +157,17 @@ export const CoinProvider: React.FC<{ children: React.ReactNode }> = ({ children
             try {
                 await updateDoc(doc(db, 'users', user.uid), updates);
             } catch {
-                await setDoc(doc(db, 'users', user.uid), { freeCoins: nextFree, paidCoins: nextPaid }, { merge: true });
+                // 문서가 없거나, 기기의 유료 코인이 서버보다 많아 규칙에 막힌 경우
+                try {
+                    await setDoc(doc(db, 'users', user.uid), { freeCoins: nextFree }, { merge: true });
+                } catch (e) {
+                    console.error('코인 차감 저장 실패:', e);
+                }
+                if (fromPaid > 0) await refreshPaidCoins();
             }
         }
         return true;
-    }, [freeCoins, paidCoins]);
+    }, [freeCoins, paidCoins, refreshPaidCoins]);
 
     // 서버(Cloud Functions)에서 이미 Firestore의 paidCoins에 지급한 경우,
     // 클라이언트 로컬 상태만 맞춰준다 (Firestore 재기록 X - 중복 지급 방지)

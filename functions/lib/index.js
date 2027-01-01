@@ -1,9 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.dailyPuzzlePushHourly = exports.syncMyPuzzlePower = exports.adminRecalcStagePuzzlePower = exports.adminRebalanceFakeUsers = exports.adminRecalcPuzzlePower = exports.adminMigrateLegacyCoins = exports.refundPortOnePayment = exports.adminGetPayments = exports.adminSaveUserData = exports.adminGetUserData = exports.verifyPortOnePayment = void 0;
+exports.dailyPuzzlePushHourly = exports.syncMyPuzzlePower = exports.adminRecalcStagePuzzlePower = exports.adminRebalanceFakeUsers = exports.adminRecalcPuzzlePower = exports.adminMigrateLegacyCoins = exports.refundPortOnePayment = exports.adminGetPayments = exports.adminSaveUserData = exports.adminGetUserData = exports.mergeGuestPaidCoins = exports.verifyPortOnePayment = void 0;
 const https_1 = require("firebase-functions/v2/https");
 const params_1 = require("firebase-functions/params");
 const app_1 = require("firebase-admin/app");
+const auth_1 = require("firebase-admin/auth");
 const firestore_1 = require("firebase-admin/firestore");
 const scheduler_1 = require("firebase-functions/v2/scheduler");
 const firebase_functions_1 = require("firebase-functions");
@@ -36,6 +37,65 @@ const AMOUNT_TO_COINS = {
  * 결제했을 때 둘 다 통과한다.
  */
 const STARTER_PACK_AMOUNTS = [1100, 2000];
+/** 광고 제거(평생, 1회 결제). 코인 패키지 금액과 겹치지 않아야 금액만으로 구분할 수 있다. */
+const AD_FREE_AMOUNT = 9900;
+const AD_FREE_PRODUCT = "ad_free";
+/**
+ * 광고 제거 이용권 지급. users/{uid} 는 본인이 쓸 수 있는 문서라 여기 두면 위조할 수 있어서,
+ * 서버만 쓰는 entitlements/{uid} 에 둔다.
+ */
+async function grantAdFree(uid, paymentId) {
+    const paymentRef = db.collection("processedPayments").doc(paymentId);
+    const entitlementRef = db.collection("entitlements").doc(uid);
+    return db.runTransaction(async (tx) => {
+        const [existing, entitlement] = await Promise.all([tx.get(paymentRef), tx.get(entitlementRef)]);
+        if (existing.exists) {
+            if (existing.data()?.uid !== uid) {
+                throw new https_1.HttpsError("permission-denied", "다른 계정에서 처리된 결제입니다.");
+            }
+            return {
+                product: AD_FREE_PRODUCT, coins: 0, alreadyProcessed: true,
+                adFree: entitlement.data()?.adFree === true,
+            };
+        }
+        tx.set(paymentRef, {
+            uid,
+            paymentId,
+            amount: AD_FREE_AMOUNT,
+            coins: 0,
+            product: AD_FREE_PRODUCT,
+            processedAt: firestore_1.FieldValue.serverTimestamp(),
+        });
+        // 이미 이용권이 있는데 또 결제했다면 결제 기록만 남긴다(관리자 페이지에서 환불할 수 있게).
+        if (entitlement.data()?.adFree !== true) {
+            tx.set(entitlementRef, {
+                adFree: true,
+                paymentId,
+                grantedAt: firestore_1.FieldValue.serverTimestamp(),
+            });
+        }
+        return { product: AD_FREE_PRODUCT, coins: 0, alreadyProcessed: false, adFree: true };
+    });
+}
+/** 광고 제거 환불 뒤 이용권 회수. 같은 사람이 두 번 결제했다면 남은 결제로 이용권을 유지한다. */
+async function revokeAdFree(uid, paymentId) {
+    const paymentRef = db.collection("processedPayments").doc(paymentId);
+    const entitlementRef = db.collection("entitlements").doc(uid);
+    await db.runTransaction(async (tx) => {
+        const payments = await tx.get(db.collection("processedPayments").where("uid", "==", uid).where("product", "==", AD_FREE_PRODUCT));
+        const other = payments.docs.find((d) => d.id !== paymentId && d.data().refunded !== true);
+        if (other)
+            tx.set(entitlementRef, { paymentId: other.id }, { merge: true });
+        else
+            tx.delete(entitlementRef);
+        tx.set(paymentRef, {
+            refunded: true,
+            refundedCoins: 0,
+            refundedAmount: AD_FREE_AMOUNT,
+            refundedAt: firestore_1.FieldValue.serverTimestamp(),
+        }, { merge: true });
+    });
+}
 exports.verifyPortOnePayment = (0, https_1.onCall)({ secrets: [PORTONE_API_SECRET] }, async (request) => {
     const uid = request.auth?.uid;
     if (!uid) {
@@ -60,6 +120,8 @@ exports.verifyPortOnePayment = (0, https_1.onCall)({ secrets: [PORTONE_API_SECRE
         throw new https_1.HttpsError("permission-denied", "결제자 정보가 일치하지 않습니다.");
     }
     const paidAmount = payment.amount?.total;
+    if (paidAmount === AD_FREE_AMOUNT)
+        return grantAdFree(uid, paymentId);
     const coinsToGrant = paidAmount !== undefined ? AMOUNT_TO_COINS[paidAmount] : undefined;
     if (!coinsToGrant) {
         throw new https_1.HttpsError("invalid-argument", "알 수 없는 결제 금액입니다.");
@@ -92,6 +154,48 @@ exports.verifyPortOnePayment = (0, https_1.onCall)({ secrets: [PORTONE_API_SECRE
         return { alreadyProcessed: false, coins: coinsToGrant };
     });
     return result;
+});
+/**
+ * 게스트(익명)로 산 유료 코인을, 이미 있던 구글 계정으로 로그인할 때 옮겨 준다.
+ *
+ * 유료 코인은 서버만 늘릴 수 있어서 클라이언트가 직접 옮길 수 없다.
+ * 게스트 계정의 주인인지는 로그인 전에 받아 둔 게스트 ID 토큰으로 확인한다.
+ */
+exports.mergeGuestPaidCoins = (0, https_1.onCall)(async (request) => {
+    const uid = request.auth?.uid;
+    if (!uid || request.auth?.token.firebase?.sign_in_provider === "anonymous") {
+        throw new https_1.HttpsError("unauthenticated", "로그인이 필요합니다.");
+    }
+    const guestToken = request.data?.guestToken;
+    if (!guestToken || typeof guestToken !== "string") {
+        throw new https_1.HttpsError("invalid-argument", "guestToken이 필요합니다.");
+    }
+    const guest = await (0, auth_1.getAuth)().verifyIdToken(guestToken).catch(() => null);
+    if (!guest || guest.firebase?.sign_in_provider !== "anonymous" || guest.uid === uid) {
+        throw new https_1.HttpsError("permission-denied", "게스트 계정을 확인할 수 없습니다.");
+    }
+    const guestRef = db.collection("users").doc(guest.uid);
+    const userRef = db.collection("users").doc(uid);
+    return db.runTransaction(async (tx) => {
+        const [guestSnap, payments] = await Promise.all([
+            tx.get(guestRef),
+            tx.get(db.collection("processedPayments").where("uid", "==", guest.uid)),
+        ]);
+        if (payments.empty)
+            return { moved: 0 };
+        // 실제로 결제한 코인보다 많이 옮기지 않는다
+        const bought = payments.docs
+            .filter((d) => d.data().refunded !== true)
+            .reduce((sum, d) => sum + (Number(d.data().coins) || 0), 0);
+        const moved = Math.max(0, Math.min(Number(guestSnap.data()?.paidCoins) || 0, bought));
+        const usedStarter = payments.docs.some((d) => STARTER_PACK_AMOUNTS.includes(d.data().amount));
+        tx.set(guestRef, { paidCoins: 0 }, { merge: true });
+        tx.set(userRef, { paidCoins: firestore_1.FieldValue.increment(moved), ...(usedStarter ? { starterPackUsed: true } : {}) }, { merge: true });
+        // 환불이 새 계정의 코인에서 빠지도록 결제 기록의 주인도 옮긴다
+        for (const d of payments.docs)
+            tx.set(d.ref, { uid, guestUid: guest.uid }, { merge: true });
+        return { moved };
+    });
 });
 const ADMIN_DOC_PATHS = {
     profile: (uid) => db.doc(`users/${uid}`),
@@ -154,6 +258,7 @@ exports.adminGetPayments = (0, https_1.onCall)(async (request) => {
                 paymentId: d.id,
                 amount: data.amount ?? 0,
                 coins: data.coins ?? 0,
+                product: data.product ?? "coin",
                 refunded: data.refunded ?? false,
                 refundedCoins: data.refundedCoins ?? 0,
                 refundedAmount: data.refundedAmount ?? 0,
@@ -181,6 +286,22 @@ exports.refundPortOnePayment = (0, https_1.onCall)({ secrets: [PORTONE_API_SECRE
     const uid = payment.uid;
     const originalAmount = payment.amount;
     const originalCoins = payment.coins;
+    // 광고 제거는 코인과 달리 쓴 만큼 빼는 개념이 없어 전액 환불하고 이용권을 회수한다.
+    if (payment.product === AD_FREE_PRODUCT) {
+        const res = await fetch(`https://api.portone.io/payments/${encodeURIComponent(paymentId)}/cancel`, {
+            method: "POST",
+            headers: {
+                Authorization: `PortOne ${PORTONE_API_SECRET.value()}`,
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ reason: "관리자 환불 처리 (광고 제거)" }),
+        });
+        if (!res.ok) {
+            throw new https_1.HttpsError("internal", `PortOne 결제취소 실패: ${await res.text()}`);
+        }
+        await revokeAdFree(uid, paymentId);
+        return { refundedCoins: 0, refundedAmount: originalAmount };
+    }
     const userRef = db.collection("users").doc(uid);
     const userSnap = await userRef.get();
     const currentPaidCoins = userSnap.data()?.paidCoins ?? 0;

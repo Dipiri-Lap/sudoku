@@ -35,6 +35,12 @@
     "expert": "專家",
     "master": "大師"
   },
+  "adFree": {
+    "claim": "免費使用",
+    "claimDesc": "你的帳號已移除廣告，可以直接使用一次",
+    "used": "本關的免費協助已經用過了",
+    "nextIn": "{{time}} 後可再領取"
+  },
   "app": {
     "initializing": "載入中..."
   },

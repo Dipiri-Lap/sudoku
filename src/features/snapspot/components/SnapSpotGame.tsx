@@ -1,3 +1,5 @@
+import { isAdFree } from '../../../utils/adFree';
+import i18n from '../../../i18n';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import { Helmet } from 'react-helmet-async';
@@ -1170,8 +1172,8 @@ const SnapSpotGame: React.FC<Props> = ({ mode, daily }) => {
             <h2 style={{ fontSize: '1.3rem' }}>{t('game.hint.title')}</h2>
             <p style={{ fontSize: '0.9rem', color: '#374151', margin: '0.4rem 0 0' }}>
               {hintPrompt === 'ad'
-                ? t('game.hint.adPrompt')
-                : t('game.hint.adUsed')}
+                ? (isAdFree() ? i18n.t('common:adFree.claimDesc') : t('game.hint.adPrompt'))
+                : (isAdFree() ? i18n.t('common:adFree.used') : t('game.hint.adUsed'))}
             </p>
             <p style={{ fontSize: '0.8rem', color: '#6b7280', margin: '0.3rem 0 0.9rem' }}>
               {t('game.hint.balance', { coins, cost: HINT_COST })}
@@ -1191,7 +1193,7 @@ const SnapSpotGame: React.FC<Props> = ({ mode, daily }) => {
                     disabled={adWatching}
                     style={{ padding: '0.6rem 1.4rem', borderRadius: '10px', border: 'none', background: '#22c55e', color: '#fff', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer' }}
                   >
-                    {adWatching ? t('game.hint.adLoading') : t('game.hint.watchAd')}
+                    {adWatching ? t('game.hint.adLoading') : isAdFree() ? i18n.t('common:adFree.claim') : t('game.hint.watchAd')}
                   </button>
                 </>
               ) : (

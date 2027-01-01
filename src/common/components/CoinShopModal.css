@@ -1,0 +1,236 @@
+html:has(.coin-shop-overlay), body:has(.coin-shop-overlay) { overflow: hidden; }
+
+.coin-shop-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 8px;
+    background: rgba(4, 10, 28, .74);
+    backdrop-filter: blur(4px);
+}
+
+.coin-shop {
+    width: min(100%, 414px);
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 23px;
+    border: 2px solid #688dc4;
+    background: linear-gradient(#223d6b, #111f3e 55%);
+    color: white;
+    box-shadow: 0 12px 40px #03081599, 0 4px 0 #0b1632;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.coin-shop button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    background: none;
+    touch-action: manipulation;
+    transition: filter .16s, transform .16s;
+}
+.coin-shop button:disabled { cursor: not-allowed; filter: grayscale(.75); opacity: .68; }
+.coin-shop button:focus-visible { outline: 3px solid #fff9ab; outline-offset: 3px; }
+@media (hover: hover) {
+    .coin-shop button:enabled:hover { filter: brightness(1.1); }
+}
+.coin-shop button:enabled:active { transform: scale(.975); filter: brightness(.94); }
+@media (prefers-reduced-motion: reduce) {
+    .coin-shop button { transition: none; }
+    .coin-shop button:enabled:active { transform: none; }
+}
+
+.coin-shop-header {
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-height: 55px;
+    position: relative;
+    padding: 8px 54px;
+    background: linear-gradient(#4167a3, #294980);
+    box-shadow: inset 0 1px #ffffff36, 0 2px 5px #07193655;
+    z-index: 1;
+}
+.coin-shop h2, .coin-shop h3 { margin: 0; font-weight: 850; }
+.coin-shop h2, .coin-shop-heading, .coin-shop strong {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.coin-shop h2 { font-size: 21px; text-align: center; text-shadow: 0 2px 2px #182f5a; }
+.coin-shop h2 svg, .coin-shop-heading svg { color: #ffe383; }
+.coin-shop .coin-shop-close {
+    position: absolute;
+    right: 9px;
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: #132d5999;
+    box-shadow: inset 0 1px 3px #0e234577, 0 1px #ffffff30;
+}
+.coin-shop-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
+    gap: 12px;
+    padding: 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+.coin-shop-body::-webkit-scrollbar { display: none; }
+.coin-shop-balance {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 15px;
+    background: #0e2040;
+    box-shadow: inset 0 2px 5px #09112e, 0 1px #ffffff29;
+    border-radius: 14px;
+    font-size: 14px;
+    color: #d4e5ff;
+    font-weight: 700;
+}
+.coin-shop-balance strong { font-size: 19px; color: #ffdf68; }
+
+.coin-shop .coin-shop-starter {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 2.16;
+    width: 100%;
+    border-radius: 16px;
+    background: #000928 url('/images/shop/starterPack.webp') center / cover;
+    box-shadow: 0 4px 8px #07152b80;
+}
+.coin-shop-starter-info {
+    position: absolute;
+    left: 6%;
+    bottom: 10%;
+    text-align: left;
+    font-size: 6.1cqw;
+    font-weight: 900;
+    line-height: 1.2;
+    text-shadow: 0 2px 3px #0009;
+}
+.coin-shop-starter-info strong { color: #ffe067; font-size: 5.3cqw; gap: 4px; }
+.coin-shop-starter-info s { color: #c8d2ef; font-size: 3.6cqw; }
+.coin-shop-starter-info small {
+    display: block;
+    width: fit-content;
+    padding: .22em .75em;
+    margin-top: .3em;
+    background: linear-gradient(#ff6560, #c7252a);
+    font-size: 3.5cqw;
+    border-radius: 20px;
+}
+
+.coin-shop-pass {
+    container-type: inline-size;
+    border: 1px solid #46dbbf;
+    background: linear-gradient(125deg, #084447, #092f3c);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 4px 9px #06142a70;
+}
+.coin-shop-banner {
+    background: url('/images/shop/adFreeGarden.webp') center / 100% 100%;
+    height: 28.125cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-left: 5%;
+    gap: 4px;
+}
+.coin-shop-banner h3 { font-size: 7cqw; text-shadow: 0 2px 3px #063c40; }
+.coin-shop-banner h3:only-child { font-size: 6cqw; }
+.coin-shop-banner span {
+    background: #00353799;
+    color: #a1ffe0;
+    border-radius: 16px;
+    padding: 3px 10px;
+    font-weight: 750;
+    font-size: 12px;
+}
+.coin-shop-pass ul, .coin-shop-pass p {
+    padding: 0;
+    margin: 12px 4%;
+    list-style: none;
+    display: grid;
+    gap: 7px;
+    font-size: clamp(12px, 4cqw, 14px);
+    font-weight: 550;
+    color: #ecfffb;
+}
+.coin-shop-pass li, .coin-shop-pass p { display: flex; align-items: center; gap: 8px; }
+.coin-shop-pass svg { flex: none; color: #68f7d4; }
+.coin-shop-pass li:nth-child(2) svg { color: #ffe074; }
+.coin-shop .coin-shop-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: linear-gradient(#83ffd9, #38dcb2);
+    box-shadow: inset 0 2px #c6ffed, 0 3px #119779, 0 5px 6px #04183440;
+    color: #073d3a;
+    font-size: 15px;
+    font-weight: 850;
+}
+.coin-shop-pass .coin-shop-action { width: 92%; margin: 0 4% 16px; font-size: 16px; min-height: 43px; }
+.coin-shop-heading { font-size: 17px; padding: 3px 3px 10px; }
+.coin-shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.coin-shop .coin-shop-pack {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 9px 10px 13px;
+    background: radial-gradient(ellipse at center, #335e9b, #1e3662 85%);
+    border: 1px solid #4f70a0;
+    border-radius: 16px;
+    box-shadow: inset 0 1px #ffffff21, 0 3px 6px #07142e70;
+}
+.coin-shop-pack:has(.coin-shop-best) { border-color: #ffd275; box-shadow: inset 0 0 0 1px #ffc04d; }
+.coin-shop-best {
+    position: absolute;
+    right: -3px;
+    top: -7px;
+    color: #61290a;
+    background: linear-gradient(#ffef97,#ffb13d);
+    font-size: 10px;
+    font-weight: 900;
+    padding: 3px 7px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px #07152b66;
+}
+.coin-shop-pack strong { font-size: 18px; font-weight: 850; }
+.coin-shop-pack img { width: 100%; height: 84px; object-fit: contain; filter: drop-shadow(0 3px 4px #10132a77); }
+.coin-shop-pack .coin-shop-action { width: 100%; min-height: 34px; }
+.coin-shop-free {
+    border-radius: 16px;
+    padding: 12px 14px 16px;
+    background: linear-gradient(115deg, #324b82, #243562);
+    border: 1px solid #526fa3;
+}
+.coin-shop-free .coin-shop-heading { padding: 0 0 10px; border-bottom: 1px solid #ffffff24; }
+.coin-shop-reward { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 12px; }
+.coin-shop-reward > div { flex: 1 1 145px; font-size: 14px; }
+.coin-shop-reward small { display: block; margin-top: 3px; font-size: 12px; color: #c4d8fa; }
+.coin-shop-reward .coin-shop-action { flex: 1 0 auto; max-width: 100%; font-size: 14px; }
+.coin-shop .coin-shop-dismiss { padding: 11px; border-radius: 12px; background: #324a74; font-weight: 700; font-size: 15px; }

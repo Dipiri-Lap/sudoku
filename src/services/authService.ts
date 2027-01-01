@@ -1,6 +1,24 @@
 import type { User } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
-import { auth, db, googleProvider, signInWithPopup, linkWithPopup, logEvent } from "../firebase";
+import { httpsCallable } from "firebase/functions";
+import { auth, db, functions, googleProvider, signInWithPopup, linkWithPopup, logEvent } from "../firebase";
+
+/** 유료 코인 잔액이 서버에서 바뀌었으니 다시 읽으라는 신호(CoinContext 가 듣는다) */
+export const PAID_COINS_CHANGED = 'paid-coins-changed';
+
+/** 게스트로 산 유료 코인을 로그인한 계정으로 옮긴다. 실패해도 로그인은 그대로 진행한다. */
+async function mergeGuestPaidCoins(guestToken: string): Promise<void> {
+    const call = httpsCallable<{ guestToken: string }, { moved: number }>(functions, 'mergeGuestPaidCoins', { timeout: 15000 });
+    for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+            const { data } = await call({ guestToken });
+            if (data.moved > 0) window.dispatchEvent(new Event(PAID_COINS_CHANGED));
+            return;
+        } catch (e) {
+            console.error('게스트 유료 코인 이전 실패:', e);
+        }
+    }
+}
 
 const MIGRATION_KEYS = [
     'sudoku_stage_progress',
@@ -79,8 +97,11 @@ export async function signInWithGoogle(): Promise<User> {
         } catch (err: any) {
             // 이미 Google 계정이 존재하면 일반 로그인으로 전환
             if (err.code === 'auth/credential-already-in-use' || err.code === 'auth/email-already-in-use') {
+                // 계정이 바뀌면 게스트 계정으로는 다시 들어갈 수 없으므로 토큰을 먼저 받아 둔다
+                const guestToken = await currentUser.getIdToken().catch(() => null);
                 const result = await signInWithPopup(auth, googleProvider);
                 await migrateLocalStorage(result.user.uid);
+                if (guestToken) await mergeGuestPaidCoins(guestToken);
                 logEvent('login', { method: 'google' });
                 return result.user;
             }

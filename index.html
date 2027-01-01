@@ -186,14 +186,20 @@
     ]
   }
   </script>
-  <script async
-    data-ad-frequency-hint="30s"
-    crossorigin="anonymous"
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7327562206502398">
-  </script>
   <script>
-    window.adsbygoogle = window.adsbygoogle || [];
-    var adBreak = adConfig = function(o) { adsbygoogle.push(o); };
+    // 광고 제거 구매자(src/utils/adFree.ts 가 켜 두는 값)에게는 광고 스크립트를 아예 불러오지 않는다.
+    // 이때 window.adBreak 도 없으므로, 게임들은 광고 없이 바로 넘어간다.
+    (function () {
+      try { if (localStorage.getItem('ad_free') === '1') return; } catch (e) { /* 저장소를 못 쓰면 광고를 그대로 둔다 */ }
+      window.adsbygoogle = window.adsbygoogle || [];
+      window.adBreak = window.adConfig = function (o) { window.adsbygoogle.push(o); };
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.setAttribute('data-ad-frequency-hint', '30s');
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7327562206502398';
+      document.head.appendChild(s);
+    })();
   </script>
 </head>
 

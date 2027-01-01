@@ -95,6 +95,7 @@ interface PaymentRow {
     paymentId: string;
     amount: number;
     coins: number;
+    product?: string;
     refunded: boolean;
     refundedCoins: number;
     refundedAmount: number;
@@ -1137,7 +1138,7 @@ const AdminPage: React.FC = () => {
                                                     {p.paymentId}
                                                 </div>
                                                 <div style={{ fontSize: '12px', marginBottom: '4px' }}>
-                                                    🪙{p.coins.toLocaleString()} · {p.amount.toLocaleString()}원
+                                                    {p.product === 'ad_free' ? '광고 제거' : `🪙${p.coins.toLocaleString()}`} · {p.amount.toLocaleString()}원
                                                     {p.processedAt && ` · ${new Date(p.processedAt).toLocaleString()}`}
                                                 </div>
                                                 {p.refunded ? (
